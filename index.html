@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shailesh Gupta — Project Architect, Visualizer &amp; Creative Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f1efe9;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --accent: #9a4a1c;
+      --accent-soft: #f5ebe4;
+      --border: #e5e0d8;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-summary {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #7f3b14;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .contact-list strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .metric-value {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .role-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .role-org {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .role-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .role-details {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .role-details ul {
+      margin-top: 0.45rem;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .role-link {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .role-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #e6cbb8;
+    }
+
+    /* Credentials Grid */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cred-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .cred-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cred-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .cred-list strong {
+      color: var(--ink);
+    }
+
+    /* Work References */
+    .portfolio-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .ref-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .ref-card:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .ref-card span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+
+    .ref-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .ref-card p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2.75rem;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid,
+      .portfolio-links,
+      .cred-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      header,
+      .filters,
+      .hero-actions {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .role-card,
+      .skill-box,
+      .cred-card,
+      .metric,
+      .hero-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Shailesh<span>.</span>Gupta</a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#credentials">Education &amp; Awards</a></li>
+          <li><a href="#portfolios">Portfolios</a></li>
+        </ul>
+      </nav>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <span class="eyebrow">Project Architect &amp; 3D Visualizer</span>
+        <h1>Shailesh Gupta</h1>
+        <p class="hero-summary">
+          Multidisciplinary architect with over a decade of experience across luxury hospitality, public infrastructure, GFC documentation, MEP coordination, 3D visualization, and creative storytelling.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://issuu.com/shaileshgupta/docs/arshaileshportfolio" target="_blank" rel="noopener noreferrer">View Architecture Portfolio &rarr;</a>
+          <a class="btn-secondary" href="https://www.behance.net/shaileshguOfea" target="_blank" rel="noopener noreferrer">Behance Showcase</a>
+          <a class="btn-secondary" href="mailto:shaileshgupta00586@gmail.com">Get in Touch</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Contact information">
+        <h2>Contact Details</h2>
+        <ul class="contact-list">
+          <li>
+            <strong>Location</strong>
+            703 A1 Aster Block, Mukta Residency, Padle Gaon, Kalyan-Shilphata Road, 421204
+          </li>
+          <li>
+            <strong>Phone</strong>
+            <a href="tel:+918989681581">+91 8989681581</a>
+          </li>
+          <li>
+            <strong>Email</strong>
+            <a href="mailto:shaileshgupta00586@gmail.com">shaileshgupta00586@gmail.com</a>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Highlights Strip -->
+    <div class="metrics" aria-label="Career highlights">
+      <div class="metric">
+        <div class="metric-value">10+ yrs</div>
+        <div class="metric-label">Architecture, Design &amp; Media</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">Revit A+</div>
+        <div class="metric-label">Certified BIM &amp; CAD Workflow</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">19</div>
+        <div class="metric-label">Rural Schools Coordinated</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">7.61</div>
+        <div class="metric-label">B.Arch CGPA (First Div. Hon.)</div>
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-sub">Filter roles across architecture, visual media, and social impact.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter experience">
+          <button class="filter-btn active" data-filter="all">All (8)</button>
+          <button class="filter-btn" data-filter="architecture">Architecture</button>
+          <button class="filter-btn" data-filter="media">Media &amp; Viz</button>
+          <button class="filter-btn" data-filter="leadership">Impact &amp; Academia</button>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="role-card" data-category="architecture">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Project Architect</div>
+              <div class="role-org">Studio Padmini Pandey</div>
+            </div>
+            <div class="role-meta">Jan 2026 – Present &bull; Mumbai</div>
+          </div>
+          <div class="role-details">
+            Leading architectural delivery for Taj Group Hotels &amp; Bungalows: GFC drawings, structure &amp; MEP coordination, concept development, 3D visualization, and site execution.
+          </div>
+        </article>
+
+        <article class="role-card" data-category="architecture">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Architect</div>
+              <div class="role-org">AKA Consultancy</div>
+            </div>
+            <div class="role-meta">Jan 2025 – Aug 2025 &bull; Bhopal</div>
+          </div>
+          <div class="role-details">
+            Government liaisoning, institutional, and public infrastructure projects involving review of GFC drawings, proposal development, documentation, and coordination with MEP &amp; Structure teams.
+            <ul>
+              <li><strong>Key Projects:</strong> IIM Nagpur Phase II, Judges Guest House (Ujjain), Maharishi Sandipani Sanskrit University (Ujjain), and 67 Residential Quarters (Ujjain).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role-card" data-category="media">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Video Editor</div>
+              <div class="role-org">Aisect Limited (Group of Institutes &amp; MSME)</div>
+            </div>
+            <div class="role-meta">May 2023 – Jan 2025 &bull; Bhopal</div>
+          </div>
+          <div class="role-details">
+            Marketing Team (inbound &amp; outbound marketing): branding, social media posts, reels, motion graphics, banners, reports, brochures, and corporate films.
+            <ul>
+              <li>Also completed <strong>Diploma in Animation &amp; VFX</strong> at Aisect Academy of Animation (July 2022 – June 2023, Bhopal).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role-card" data-category="architecture media">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Architect &amp; Visualizer</div>
+              <div class="role-org">Independent Practice</div>
+            </div>
+            <div class="role-meta">May 2019 – June 2022 &bull; Bhopal</div>
+          </div>
+          <div class="role-details">
+            <ul>
+              <li><strong>Architecture:</strong> Residential and cafe redesigning projects (under 1,000 sq ft).</li>
+              <li><strong>Graphic Visualization Clients:</strong> Nivea, Adobe, Room to Read, Indus Action, Desta Labs, and others.</li>
+              <li><strong>Guest Lectures:</strong> The Design Village, ITM University, etc.</li>
+              <li><strong>Startup Initiatives:</strong> Design Thinking workshops for 5–13 year olds; co-working space management; pitch decks for mentorship, small-farmer loans, and carbon credits from vertical farming; customized sketchbooks for designers.</li>
+              <li><strong>Research:</strong> Success factors for financing Public Private Partnership (PPP) infrastructure facilitation projects.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role-card" data-category="leadership">
+          <div class="role-top">
+            <div>
+              <div class="role-title">India Fellow</div>
+              <div class="role-org">Agragamee (Grassroots Organization)</div>
+            </div>
+            <div class="role-meta">Mar 2018 – Apr 2019 &bull; Rayagada, Odisha</div>
+          </div>
+          <div class="role-details">
+            Coordinated between the organization, para teachers, and funding agency for the Primary Education program across multi-classroom schools (18 government schools and one tribal girls primary school). Handled fundraising, reporting, and progress documentation.
+          </div>
+          <a class="role-link" href="https://indiafellow.org/blog/all-posts/author/shailesh-gupta/" target="_blank" rel="noopener noreferrer">Read Fellowship Blog Posts &rarr;</a>
+        </article>
+
+        <article class="role-card" data-category="architecture media">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Freelancer</div>
+              <div class="role-org">Graphic Design &amp; Architecture Projects</div>
+            </div>
+            <div class="role-meta">July 2016 – Jan 2018 &bull; Bhopal</div>
+          </div>
+          <div class="role-details">
+            Delivered independent architectural design and graphic communication projects for diverse clients.
+          </div>
+        </article>
+
+        <article class="role-card" data-category="leadership">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Assistant Professor</div>
+              <div class="role-org">Architecture Faculty</div>
+            </div>
+            <div class="role-meta">Jan 2016 – Apr 2016 &bull; Gwalior</div>
+          </div>
+          <div class="role-details">
+            Taught Architectural Design, Dissertation, History of Architecture, and Theory of Design.
+          </div>
+        </article>
+
+        <article class="role-card" data-category="architecture">
+          <div class="role-top">
+            <div>
+              <div class="role-title">Junior Architect</div>
+              <div class="role-org">I-Field India</div>
+            </div>
+            <div class="role-meta">June 2015 – Dec 2015 &bull; Bhopal</div>
+          </div>
+          <div class="role-details">
+            Worked on hotel redevelopment projects including presentation drawings, working drawings, 3D modelling, concept development, and documentation.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Skills &amp; Tools</h2>
+          <p class="section-sub">Technical stack across BIM, 3D visualization, media production, and strategy.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Architecture, BIM &amp; 3D</h3>
+          <div class="tag-cloud">
+            <span class="tag accent">Revit</span>
+            <span class="tag accent">AutoCAD</span>
+            <span class="tag">BOQ</span>
+            <span class="tag">SketchUp</span>
+            <span class="tag">Archicad</span>
+            <span class="tag">Twinmotion</span>
+            <span class="tag">Maya</span>
+            <span class="tag">Blender</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Visual, Video &amp; AI Tools</h3>
+          <div class="tag-cloud">
+            <span class="tag">After Effects</span>
+            <span class="tag">Premiere Pro</span>
+            <span class="tag">Photoshop</span>
+            <span class="tag">Illustrator</span>
+            <span class="tag">InDesign</span>
+            <span class="tag">Procreate</span>
+            <span class="tag">Canva</span>
+            <span class="tag accent">Gemini &amp; ChatGPT</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Analytics &amp; Core Strengths</h3>
+          <div class="tag-cloud">
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Word</span>
+            <span class="tag accent">3D Modelling</span>
+            <span class="tag">Management</span>
+            <span class="tag">Marketing</span>
+            <span class="tag">Presentation</span>
+            <span class="tag">Research &amp; Writing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Awards & Volunteer -->
+    <section id="credentials">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Education, Awards &amp; Volunteering</h2>
+        </div>
+      </div>
+
+      <div class="cred-grid">
+        <div class="cred-card">
+          <h3>Education &amp; Certification</h3>
+          <ul class="cred-list">
+            <li>
+              <strong>Bachelor in Architecture (B.Arch)</strong><br />
+              Madhav Institute of Technology &amp; Science, Gwalior<br />
+              October 2010 – March 2015 &bull; 7.61 CGPA (First Div. Hon.)
+            </li>
+            <li>
+              <strong>Diploma in Animation &amp; VFX</strong><br />
+              Aisect Academy of Animation, Bhopal &bull; July 2022 – June 2023
+            </li>
+            <li>
+              <strong>Certified in Revit Software – A+</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cred-card">
+          <h3>Awards &amp; Volunteering</h3>
+          <ul class="cred-list">
+            <li>
+              <strong>Architecture: End User Sustainability</strong><br />
+              A3 Foundation, Pierre Jeanneret Award
+            </li>
+            <li>
+              <strong>Exhibition Design</strong><br />
+              Village Exhibition Center, Ghaziabad (Regional NASA 2013)
+            </li>
+            <li>
+              <strong>Poster Design:</strong> Archember Winner 2017
+            </li>
+            <li>
+              <strong>Public Relations, Make A Difference (Gwalior)</strong><br />
+              July 2013 – August 2014 &bull; Designing graphics for volunteer events and English teacher volunteer.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work References -->
+    <section id="portfolios">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Work References</h2>
+          <p class="section-sub">Explore published architectural drawings, visual work, and field writings.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-links">
+        <a class="ref-card" href="https://issuu.com/shaileshgupta/docs/arshaileshportfolio" target="_blank" rel="noopener noreferrer">
+          <span>Issuu</span>
+          <h3>Architecture Portfolio</h3>
+          <p>Selected architectural projects, GFCs, concepts, and visualizations &rarr;</p>
+        </a>
+        <a class="ref-card" href="https://www.behance.net/shaileshguOfea" target="_blank" rel="noopener noreferrer">
+          <span>Behance</span>
+          <h3>Graphic &amp; Visual Work</h3>
+          <p>Branding, motion graphics, and visual storytelling showcase &rarr;</p>
+        </a>
+        <a class="ref-card" href="https://indiafellow.org/blog/all-posts/author/shailesh-gupta/" target="_blank" rel="noopener noreferrer">
+          <span>India Fellow</span>
+          <h3>Published Field Blogs</h3>
+          <p>Reflections and documentation from rural education in Rayagada &rarr;</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Shailesh Gupta &bull; Built as a responsive single-file HTML portfolio.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.role-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const categories = card.dataset.category.split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
