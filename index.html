@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Shailesh Gupta — Project Architect, Visualizer &amp; Creative Strategist based in Thane, Maharashtra. Experience across luxury hospitality, institutional infrastructure, 3D visualization, and multimedia." />
   <title>Shailesh Gupta — Project Architect, Visualizer &amp; Creative Strategist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,11 +20,13 @@
       --blue-med-dark: #1d4e89;
       --blue-med: #2563eb;
       --blue-med-soft: #2b6cb0;
+      --blue-tint: #f4f8ff;
       --white: #ffffff;
       --border-w: 2px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -31,6 +34,9 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -38,7 +44,8 @@
       color: var(--navy);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      /* White background with delicate geometric lines & circles */
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
       background-color: var(--white);
       background-image:
         radial-gradient(circle at 20px 20px, transparent 10px, rgba(37, 99, 235, 0.08) 10px, rgba(37, 99, 235, 0.08) 11px, transparent 11px),
@@ -46,20 +53,25 @@
         linear-gradient(to right, rgba(43, 108, 176, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(43, 108, 176, 0.06) 1px, transparent 1px);
       background-size: 80px 80px, 80px 80px, 40px 40px, 40px 40px;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    a {
+    a, button {
       color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.14);
+      touch-action: manipulation;
     }
 
-    /* Delicate Lines & Circles Surface Classes on White */
+    /* Delicate Lines & Circles Surface Classes */
     .pat-lines-med {
       background-color: var(--white);
       background-image:
-        radial-gradient(circle at 100% 0%, transparent 90px, rgba(37, 99, 235, 0.14) 90px, rgba(37, 99, 235, 0.14) 91px, transparent 91px),
-        radial-gradient(circle at 100% 0%, transparent 150px, rgba(43, 108, 176, 0.12) 150px, rgba(43, 108, 176, 0.12) 151px, transparent 151px),
-        radial-gradient(circle at 100% 0%, transparent 210px, rgba(29, 78, 137, 0.10) 210px, rgba(29, 78, 137, 0.10) 211px, transparent 211px),
+        radial-gradient(circle at 100% 0%, transparent 90px, rgba(37, 99, 235, 0.13) 90px, rgba(37, 99, 235, 0.13) 91px, transparent 91px),
+        radial-gradient(circle at 100% 0%, transparent 150px, rgba(43, 108, 176, 0.11) 150px, rgba(43, 108, 176, 0.11) 151px, transparent 151px),
+        radial-gradient(circle at 100% 0%, transparent 210px, rgba(29, 78, 137, 0.09) 210px, rgba(29, 78, 137, 0.09) 211px, transparent 211px),
         linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
@@ -71,7 +83,7 @@
         radial-gradient(circle at 24px 24px, transparent 5px, rgba(43, 108, 176, 0.11) 5px, rgba(43, 108, 176, 0.11) 6px, transparent 6px),
         linear-gradient(to right, rgba(29, 78, 137, 0.07) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(29, 78, 137, 0.07) 1px, transparent 1px);
-      background-size: 48px 48px, 48px 48px, 48px 48px;
+      background-size: 48px 48px;
     }
 
     .pat-circles-fine {
@@ -82,29 +94,55 @@
       background-size: 72px 72px;
     }
 
+    /* Layering above parallax background */
+    .topbar, .split-hero, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     /* ===========================
-       1. STRUCTURED EDITORIAL TOP BAR
+       1. SCROLL PROGRESS & TOP BAR
        =========================== */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(37, 99, 235, 0.12);
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-deep), var(--blue-med));
+      transition: width 0.08s linear;
+    }
+
     .topbar {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
       border-bottom: var(--border-w) solid var(--navy);
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--white);
-      background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-color: rgba(255, 255, 255, 0.94);
+      background-image: linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
       background-size: 40px 100%;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
     .brand-box {
-      padding: 1rem 1.75rem;
+      padding: 0.9rem 1.65rem;
       border-right: var(--border-w) solid var(--navy);
       font-family: "Space Grotesk", sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: clamp(0.9rem, 1.4vw, 1.05rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       line-height: 1.15;
@@ -112,72 +150,82 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      white-space: nowrap;
     }
 
     .nav-center {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2.25rem;
-      padding: 0 1.5rem;
+      gap: clamp(0.9rem, 2.5vw, 2.25rem);
+      padding: 0 1.25rem;
       list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-center::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-center a {
-      font-size: 0.82rem;
+      font-size: clamp(0.7rem, 1.1vw, 0.82rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--navy);
-      padding: 0.35rem 0;
+      padding: 0.45rem 0.1rem;
       border-bottom: 2px solid transparent;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
     }
 
-    .nav-center a:hover {
+    .nav-center a:hover,
+    .nav-center a:focus-visible {
       color: var(--blue-med);
       border-bottom-color: var(--blue-med);
+      outline: none;
     }
 
     .nav-action {
       border-left: var(--border-w) solid var(--navy);
       display: flex;
       align-items: center;
-      padding: 0 1.75rem;
+      padding: 0 1.35rem;
     }
 
     .btn-contact-nav {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--navy-deep);
-      padding: 0.55rem 1.2rem;
+      padding: 0.5rem 1.05rem;
       border: 1.5px solid var(--blue-med);
       background-color: var(--white);
-      background-image:
-        radial-gradient(circle at 100% 50%, transparent 18px, rgba(37, 99, 235, 0.18) 18px, rgba(37, 99, 235, 0.18) 19px, transparent 19px);
-      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
     }
 
     .btn-contact-nav:hover {
       transform: translateY(-1px);
-      border-color: var(--navy-deep);
-      color: var(--blue-med);
+      background-color: var(--blue-med);
+      color: var(--white);
     }
 
     /* ===========================
-       2. 50/50 SPLIT HERO
+       2. SPLIT HERO WITH ENLARGED DETAILED SKYLINE
        =========================== */
     .split-hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
       border-bottom: var(--border-w) solid var(--navy);
-      min-height: 460px;
+      min-height: clamp(480px, 68vh, 640px);
     }
 
     .hero-left {
-      padding: 4rem 3.5rem;
+      padding: clamp(2rem, 4.5vw, 4.25rem) clamp(1.25rem, 4vw, 3.75rem);
       border-right: var(--border-w) solid var(--navy);
       display: flex;
       flex-direction: column;
@@ -185,45 +233,46 @@
     }
 
     .hero-eyebrow {
-      font-size: 0.78rem;
+      font-size: clamp(0.7rem, 1vw, 0.78rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--blue-med-dark);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .hero-left h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-size: clamp(2.15rem, 4.6vw, 3.75rem);
       font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
       color: var(--navy-deep);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.2rem;
     }
 
     .hero-left p {
-      font-size: 1.02rem;
+      font-size: clamp(0.94rem, 1.2vw, 1.04rem);
       line-height: 1.7;
       color: var(--navy);
-      max-width: 50ch;
-      margin-bottom: 2rem;
+      max-width: 52ch;
+      margin-bottom: 1.85rem;
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1rem 1.25rem;
     }
 
     .btn-cta-hero {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.75rem;
-      font-size: 0.88rem;
+      padding: 0.85rem 1.65rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -231,57 +280,91 @@
       border: 2px solid var(--navy-deep);
       background-color: var(--white);
       background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.10) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.10) 1px, transparent 1px);
+        linear-gradient(to right, rgba(37, 99, 235, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.09) 1px, transparent 1px);
       background-size: 16px 16px;
-      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
     .btn-cta-hero:hover {
       transform: translateY(-2px);
       border-color: var(--blue-med);
       color: var(--blue-med);
+      box-shadow: 4px 4px 0 rgba(37, 99, 235, 0.16);
     }
 
     .hero-meta-line {
-      font-size: 0.86rem;
+      font-size: clamp(0.78rem, 1vw, 0.86rem);
       font-weight: 600;
       color: var(--blue-med-dark);
+      word-break: break-word;
     }
 
+    /* Enlarged Hero Skyline Canvas */
     .hero-right {
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 2.5rem;
+      padding: clamp(1rem, 2.2vw, 2rem) clamp(0.5rem, 1.8vw, 1.5rem) 2.5rem;
     }
 
-    .hero-right svg {
+    .hero-skyline-svg {
       width: 100%;
-      max-width: 460px;
+      max-width: 900px;
       height: auto;
+      display: block;
     }
 
     .hero-caption {
       position: absolute;
-      right: 1.25rem;
-      bottom: 1rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      right: 1.15rem;
+      bottom: 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--blue-med-dark);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0.15rem 0.45rem;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+
+    /* Subtle Line-Circle Tree Accent Divider */
+    .section-divider-art {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+      opacity: 0.88;
+    }
+
+    .section-divider-art .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(29, 78, 137, 0.15), rgba(37, 99, 235, 0.5), rgba(29, 78, 137, 0.15));
+    }
+
+    .section-divider-art svg {
+      flex-shrink: 0;
+      width: 112px;
+      height: 30px;
     }
 
     /* ===========================
        3. SUMMARY TIMELINE BAR
        =========================== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem clamp(0.9rem, 3vw, 1.75rem) 4rem;
+    }
+
     .timeline-summary {
-      margin-top: 2.75rem;
+      margin-top: clamp(1.75rem, 4vw, 2.75rem);
       border: var(--border-w) solid var(--blue-med);
-      padding: 1.75rem 2rem;
+      padding: clamp(1.2rem, 3vw, 2rem);
     }
 
     .timeline-summary-head {
@@ -290,14 +373,14 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.75rem;
-      padding-bottom: 1.15rem;
+      padding-bottom: 1.05rem;
       margin-bottom: 1.25rem;
       border-bottom: 1px solid rgba(29, 78, 137, 0.35);
     }
 
     .timeline-summary-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.2rem;
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -306,19 +389,18 @@
 
     .timeline-total-badge {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.95rem;
+      font-size: clamp(0.78rem, 1.3vw, 0.92rem);
       font-weight: 700;
-      padding: 0.35rem 0.9rem;
+      padding: 0.32rem 0.85rem;
       border: 1.5px solid var(--blue-med);
       background-color: var(--white);
       color: var(--navy-deep);
       letter-spacing: 0.04em;
     }
 
-
     .domain-breakdown {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.75rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1.35rem;
@@ -335,7 +417,7 @@
     }
 
     .domain-stat-label {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -344,7 +426,7 @@
 
     .domain-stat-val {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 1.4vw, 1.08rem);
       font-weight: 700;
       color: var(--navy-deep);
     }
@@ -353,35 +435,29 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--navy);
-      opacity: 0.78;
+      opacity: 0.8;
     }
 
     .timeline-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(4, auto);
-      grid-auto-flow: column;
-      gap: 0.85rem 2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 2rem;
       list-style: none;
-      direction: ltr;
-    }
-
-    .timeline-list > * {
-      direction: ltr;
     }
 
     .timeline-item {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 1rem;
-      padding-bottom: 0.55rem;
+      gap: 0.75rem;
+      padding: 0.45rem 0.55rem 0.55rem;
       border-bottom: 1px solid rgba(43, 108, 176, 0.22);
       font-size: 0.88rem;
     }
 
     .timeline-item-role {
       color: var(--navy);
+      min-width: 0;
     }
 
     .timeline-item-role strong {
@@ -391,20 +467,20 @@
 
     .timeline-item-meta {
       white-space: nowrap;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--blue-med-dark);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .duration-pill {
       display: inline-block;
-      margin-left: 0.4rem;
-      padding: 0.12rem 0.48rem;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.45rem;
       border: 1px solid var(--blue-med-soft);
       background-color: var(--white);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--navy-deep);
       letter-spacing: 0.03em;
@@ -413,25 +489,19 @@
     /* ===========================
        4. MAIN CONTENT SECTIONS
        =========================== */
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.5rem 1.5rem 4.5rem;
-    }
-
     .section-block {
-      margin-top: 3.5rem;
+      margin-top: clamp(2.5rem, 5vw, 3.5rem);
     }
 
     .section-heading {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.5rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--navy-deep);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.4rem;
       border-bottom: 2px solid var(--blue-med);
       display: flex;
       justify-content: space-between;
@@ -442,7 +512,7 @@
 
     .section-heading span {
       font-family: "Inter", sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--blue-med-dark);
       letter-spacing: 0.06em;
@@ -451,13 +521,13 @@
     /* Experience Grid */
     .exp-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       border-top: var(--border-w) solid var(--navy);
       border-left: var(--border-w) solid var(--navy);
     }
 
     .exp-card {
-      padding: 2rem 2rem;
+      padding: clamp(1.3rem, 2.6vw, 2rem);
       border-right: var(--border-w) solid var(--navy);
       border-bottom: var(--border-w) solid var(--navy);
       display: flex;
@@ -465,15 +535,11 @@
       gap: 0.65rem;
       position: relative;
       overflow: hidden;
+      transition: background-color 0.25s var(--ease);
     }
 
     .exp-card.featured {
       grid-column: span 2;
-    }
-
-    .exp-card > * {
-      position: relative;
-      z-index: 1;
     }
 
     .exp-meta {
@@ -482,38 +548,39 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--blue-med-dark);
     }
 
     .exp-cat {
-      padding: 0.22rem 0.65rem;
+      padding: 0.2rem 0.6rem;
       border: 1px solid var(--blue-med);
       color: var(--blue-med-dark);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background-color: var(--white);
     }
 
     .exp-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.28rem;
+      font-size: clamp(1.12rem, 1.8vw, 1.3rem);
       font-weight: 700;
       color: var(--navy-deep);
+      line-height: 1.25;
     }
 
     .exp-org {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--blue-med-dark);
     }
 
     .exp-desc {
-      font-size: 0.94rem;
-      line-height: 1.7;
+      font-size: 0.93rem;
+      line-height: 1.68;
       color: var(--navy);
     }
 
@@ -532,61 +599,67 @@
     /* Skills 3-Column Grid */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: var(--border-w) solid var(--navy);
       border-left: var(--border-w) solid var(--navy);
     }
 
     .skill-col {
-      padding: 1.85rem 1.85rem;
+      padding: clamp(1.3rem, 2.5vw, 1.85rem);
       border-right: var(--border-w) solid var(--navy);
       border-bottom: var(--border-w) solid var(--navy);
     }
 
     .skill-col h3 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--navy-deep);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.05rem;
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.48rem;
     }
 
     .tag {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.35rem 0.72rem;
+      padding: 0.32rem 0.68rem;
       border: 1px solid var(--blue-med-soft);
       color: var(--navy-deep);
       background-color: var(--white);
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .tag:hover {
+      transform: translateY(-1px);
+      border-color: var(--blue-med);
     }
 
     /* Credentials 2-Column Grid */
     .cred-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       border-top: var(--border-w) solid var(--navy);
       border-left: var(--border-w) solid var(--navy);
     }
 
     .cred-box {
-      padding: 1.9rem 2rem;
+      padding: clamp(1.3rem, 2.5vw, 1.95rem);
       border-right: var(--border-w) solid var(--navy);
       border-bottom: var(--border-w) solid var(--navy);
     }
 
     .cred-box h3 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
       color: var(--navy-deep);
     }
 
@@ -594,8 +667,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      font-size: 0.94rem;
+      gap: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.65;
       color: var(--navy);
     }
@@ -604,12 +677,81 @@
       color: var(--navy-deep);
     }
 
-    /* Footer */
+    /* Architecture Highlights */
+    .arch-highlight {
+      border-color: var(--blue-med) !important;
+      background-color: var(--blue-tint) !important;
+      box-shadow: inset 4px 0 0 var(--blue-med);
+    }
+
+    .domain-stat.arch-highlight {
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12), inset 0 3px 0 var(--blue-med);
+    }
+
+    .domain-stat.arch-highlight .domain-stat-label {
+      color: var(--blue-med);
+    }
+
+    .timeline-item.arch-highlight-row {
+      background-color: var(--blue-tint);
+      border-left: 3px solid var(--blue-med);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.35);
+    }
+
+    .exp-cat.arch-cat {
+      background-color: var(--blue-med);
+      color: var(--white);
+      border-color: var(--blue-med);
+    }
+
+    .skill-col.arch-highlight {
+      box-shadow: inset 0 4px 0 var(--blue-med);
+    }
+
+    .tag.arch-tag {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+    }
+
+    .cred-arch-item {
+      background-color: var(--blue-tint);
+      border-left: 3px solid var(--blue-med);
+      padding: 0.55rem 0.75rem;
+    }
+
+    /* Footer CTA Band */
+    .footer-cta-band {
+      margin-top: clamp(2.5rem, 5vw, 3.5rem);
+      padding: clamp(1.75rem, 4vw, 2.6rem) clamp(1.25rem, 3vw, 2rem);
+      border: 2px solid var(--navy);
+      background-color: var(--blue-tint);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-cta-band h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-cta-band p {
+      font-size: 0.95rem;
+      color: var(--navy);
+      max-width: 52ch;
+    }
+
     footer {
       border-top: var(--border-w) solid var(--navy);
-      padding: 2rem 1.5rem;
+      padding: 1.85rem 1.25rem;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--navy);
       background-color: var(--white);
       background-image:
@@ -624,170 +766,41 @@
       text-decoration: underline;
     }
 
-    /* Responsive */
-    @media (max-width: 960px) {
-      .topbar {
-        grid-template-columns: 1fr auto;
-      }
-      .nav-center {
-        display: none;
-      }
-      .split-hero {
-        grid-template-columns: 1fr;
-      }
-      .hero-left {
-        border-right: none;
-        border-bottom: var(--border-w) solid var(--navy);
-        padding: 2.75rem 1.75rem;
-      }
-  
-    .domain-breakdown {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.35rem;
-      border-bottom: 1px solid rgba(29, 78, 137, 0.28);
-    }
-
-    .domain-stat {
-      border: 1.5px solid var(--blue-med-soft);
-      background-color: var(--white);
-      padding: 0.85rem 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .domain-stat-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--blue-med-dark);
-    }
-
-    .domain-stat-val {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy-deep);
-    }
-
-    .domain-stat-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--navy);
-      opacity: 0.78;
-    }
-
-    .timeline-list {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-auto-flow: row;
-        direction: ltr;
-      }
-      .exp-grid,
-      .skills-grid,
-      .cred-grid {
-        grid-template-columns: 1fr;
-      }
-      .exp-card.featured {
-        grid-column: span 1;
-      }
-    }
-
-    @media print {
-      .topbar,
-      .hero-right {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0b1f3a !important;
-      }
-      .split-hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Scroll Progress Incentive Graphic */
-    .scroll-progress-wrap {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: rgba(37, 99, 235, 0.12);
-      z-index: 999;
-    }
-    .scroll-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--navy-deep), var(--blue-med));
-      transition: width 0.08s linear;
-    }
-
-    /* Scroll Down Cue inside Hero */
-    .scroll-cue {
-      position: absolute;
-      bottom: 1.15rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.25rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blue-med-dark);
-      opacity: 0.9;
-      animation: bounceCue 2.2s infinite ease-in-out;
-    }
-    .scroll-cue svg {
-      width: 18px;
-      height: 18px;
-    }
-    @keyframes bounceCue {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 6px); }
-    }
-
-    /* Floating Scroll-Linked Architectural Drafting Badge */
+    /* Floating Scroll Progress Badge */
     .scroll-badge {
       position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      width: 58px;
-      height: 58px;
+      right: calc(1rem + env(safe-area-inset-right, 0px));
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid var(--blue-med);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 90;
-      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.10);
-      pointer-events: auto;
-      transition: transform 0.2s ease, opacity 0.25s ease;
+      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.12);
+      transition: transform 0.2s var(--ease);
     }
+
     .scroll-badge:hover {
       transform: scale(1.06);
     }
+
     .scroll-badge svg {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
     }
+
     .scroll-badge-ring {
       transform-origin: center;
-      transition: transform 0.1s linear;
     }
+
     .scroll-badge-pct {
       position: absolute;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--navy-deep);
     }
@@ -795,139 +808,57 @@
     /* Scroll Reveal Animations */
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
     }
+
     .reveal-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Architecture Highlighting Everywhere */
-    .arch-highlight {
-      border: 2px solid var(--blue-med) !important;
-      background-color: #f4f8ff !important;
-      box-shadow: inset 4px 0 0 var(--blue-med);
-    }
-    .domain-stat.arch-highlight {
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12), inset 0 3px 0 var(--blue-med);
-    }
-    .domain-stat.arch-highlight .domain-stat-label {
-      color: var(--blue-med);
-    }
-    .timeline-item.arch-highlight-row {
-      background-color: #f4f8ff;
-      padding: 0.45rem 0.65rem;
-      border-left: 3px solid var(--blue-med);
-      border-bottom: 1px solid rgba(37, 99, 235, 0.35);
-    }
-    .exp-cat.arch-cat {
-      background-color: var(--blue-med);
-      color: var(--white);
-      border-color: var(--blue-med);
-    }
-    .skill-col.arch-highlight {
-      background-color: #f4f8ff !important;
-      box-shadow: inset 0 4px 0 var(--blue-med);
-    }
-    .tag.arch-tag {
-      background-color: var(--navy-deep);
-      color: var(--white);
-      border-color: var(--navy-deep);
-    }
-    .cred-arch-item {
-      background-color: #f4f8ff;
-      border-left: 3px solid var(--blue-med);
-      padding: 0.55rem 0.75rem;
+    /* CAD Mumbai Skyline Parallax Illusion Background */
+    .mumbai-skyline-bg {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: clamp(120px, 20vh, 210px);
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.44;
     }
 
-    /* Footer CTA Band (Second Contact Now Button) */
-    .footer-cta-band {
-      margin-top: 3.5rem;
-      padding: 2.5rem 2rem;
-      border: 2px solid var(--navy);
-      background-color: #f4f8ff;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.9rem;
-    }
-    .footer-cta-band h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.55rem;
-      color: var(--navy-deep);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .footer-cta-band p {
-      font-size: 0.96rem;
-      color: var(--navy);
-      max-width: 52ch;
+    .mumbai-skyline-track {
+      width: 140%;
+      height: 100%;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
     }
 
-
-    /* =======================================================
-       FULL RESPONSIVE LAYER: iOS, Android, Tablets & All Ratios
-       ======================================================= */
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      overflow-x: hidden;
+    .mumbai-skyline-track svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    body {
-      overflow-x: hidden;
-      padding-left: env(safe-area-inset-left, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    /* Prevent iOS tap highlight flash & improve touch targets */
-    a, button {
-      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.14);
-      touch-action: manipulation;
-    }
-
-    /* Subtle safe-area top padding for notched iPhones */
-    .topbar {
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-
-    /* Mobile Hamburger / Compact Nav for small screens */
-    @media (max-width: 1080px) {
+    /* ===========================
+       5. RESPONSIVE BREAKPOINTS
+       =========================== */
+    @media (max-width: 1100px) {
       .domain-breakdown {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .hero-left {
-        padding: 3rem 2.25rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 960px) {
       .topbar {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: auto 1fr;
       }
-      .brand-box {
-        border-right: none;
-        padding: 0.85rem 1.25rem;
-        font-size: 0.95rem;
-      }
-      .nav-center {
-        display: flex;
-        gap: 1rem;
-        padding: 0 1.25rem;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .nav-center::-webkit-scrollbar {
+      .nav-action {
         display: none;
-      }
-      .nav-center a {
-        font-size: 0.72rem;
-        white-space: nowrap;
-        padding: 0.45rem 0.1rem;
       }
       .split-hero {
         grid-template-columns: 1fr;
@@ -936,21 +867,14 @@
       .hero-left {
         border-right: none;
         border-bottom: var(--border-w) solid var(--navy);
-        padding: 2.5rem 1.5rem;
       }
       .hero-right {
-        padding: 2rem 1.5rem 3.5rem;
-        min-height: 280px;
+        padding: 1.5rem 1rem 2.75rem;
       }
-      .hero-right svg {
-        max-width: 320px;
+      .hero-skyline-svg {
+        max-width: 760px;
       }
-      .timeline-list {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-auto-flow: row;
-        direction: ltr;
-      }
+      .timeline-list,
       .exp-grid,
       .skills-grid,
       .cred-grid {
@@ -961,178 +885,54 @@
       }
     }
 
-    /* Standard Phones (iOS / Android Portrait ~ 360px to 600px) */
     @media (max-width: 600px) {
       .brand-box {
-        padding: 0.75rem 1rem;
-        font-size: 0.88rem;
+        padding: 0.72rem 0.95rem;
+        border-right: 1.5px solid var(--navy);
       }
       .nav-center {
+        justify-content: flex-start;
+        padding: 0 0.75rem;
         gap: 0.85rem;
-        padding: 0 0.85rem;
-      }
-      .nav-center a {
-        font-size: 0.68rem;
-        letter-spacing: 0.05em;
-      }
-      main {
-        padding: 0.25rem 0.9rem 3.5rem;
-      }
-      .hero-left {
-        padding: 2rem 1.15rem;
-      }
-      .hero-left h1 {
-        font-size: clamp(2rem, 9vw, 2.5rem);
-      }
-      .hero-left p {
-        font-size: 0.95rem;
       }
       .hero-cta-row {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.85rem;
+        align-items: stretch;
       }
       .btn-cta-hero {
         width: 100%;
-        justify-content: center;
-        padding: 0.95rem 1.25rem;
-      }
-      .hero-meta-line {
-        font-size: 0.8rem;
-        word-break: break-word;
-      }
-      .hero-right {
-        padding: 1.5rem 1rem 3.25rem;
-        min-height: 220px;
-      }
-      .hero-right svg {
-        max-width: 240px;
-      }
-      .hero-caption {
-        font-size: 0.65rem;
-        right: 0.75rem;
-        bottom: 0.65rem;
-      }
-      .scroll-cue {
-        bottom: 0.55rem;
-        font-size: 0.62rem;
-      }
-      .timeline-summary {
-        margin-top: 1.75rem;
-        padding: 1.25rem 1rem;
-      }
-      .timeline-summary-title {
-        font-size: 1.05rem;
-      }
-      .timeline-total-badge {
-        font-size: 0.8rem;
-        padding: 0.3rem 0.65rem;
       }
       .domain-breakdown {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.55rem;
-      }
-      .domain-stat {
-        padding: 0.65rem 0.7rem;
-      }
-      .domain-stat-val {
-        font-size: 0.95rem;
       }
       .timeline-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.25rem;
       }
-      .timeline-item-meta {
-        font-size: 0.72rem;
-      }
-      .section-block {
-        margin-top: 2.5rem;
-      }
-      .section-heading {
-        font-size: 1.25rem;
-        margin-bottom: 1.1rem;
-      }
-      .exp-card,
-      .skill-col,
-      .cred-box {
-        padding: 1.35rem 1.15rem;
-      }
-      .exp-title {
-        font-size: 1.12rem;
-      }
-      .footer-cta-band {
-        margin-top: 2.5rem;
-        padding: 1.85rem 1.15rem;
-      }
-      .footer-cta-band h3 {
-        font-size: 1.25rem;
-      }
       .scroll-badge {
-        width: 48px;
-        height: 48px;
-        right: calc(0.85rem + env(safe-area-inset-right, 0px));
-        bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        width: 46px;
+        height: 46px;
       }
       .scroll-badge svg {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
       }
       .scroll-badge-pct {
-        font-size: 0.56rem;
+        font-size: 0.54rem;
       }
     }
 
-    /* Extra Small Phones (<= 380px, e.g. iPhone SE / compact Android) */
     @media (max-width: 380px) {
       .domain-breakdown {
         grid-template-columns: 1fr;
       }
-      .nav-center {
-        gap: 0.6rem;
-      }
     }
 
-    /* Landscape Phones / Short Viewports */
-    @media (max-height: 520px) and (orientation: landscape) {
-      .split-hero {
-        min-height: auto;
-      }
-      .hero-left {
-        padding: 1.75rem 2rem;
-      }
-      .hero-right {
-        min-height: 200px;
-        padding: 1rem;
-      }
-      .hero-right svg {
-        max-width: 220px;
-      }
-      .scroll-cue {
-        display: none;
-      }
-    }
-
-    /* Ultrawide & Large Monitors (>= 1440px) */
-    @media (min-width: 1440px) {
-      main {
-        max-width: 1240px;
-      }
-      .split-hero {
-        min-height: 520px;
-      }
-      .hero-left {
-        padding: 4.5rem 5rem;
-      }
-    }
-
-    /* Respect reduced-motion accessibility on iOS & Android */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
-      }
-      .scroll-cue {
-        animation: none;
       }
       .reveal-on-scroll {
         opacity: 1;
@@ -1141,28 +941,129 @@
       }
     }
 
+    @media print {
+      .topbar, .hero-right, .scroll-progress-wrap, .scroll-badge, .mumbai-skyline-bg {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .split-hero {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Scroll Progress Graphic -->
+  <!-- Scroll Progress Indicator -->
   <div class="scroll-progress-wrap" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
-  <!-- Top Bar -->
+
+  <!-- CAD-Style Mumbai Skyline Parallax Background with Line-Circle Trees -->
+  <div class="mumbai-skyline-bg" aria-hidden="true">
+    <div class="mumbai-skyline-track" id="mumbaiSkylineTrack">
+      <svg viewBox="0 0 1920 220" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Subtle CAD Datum Lines -->
+        <line x1="0" y1="202" x2="1920" y2="202" stroke="#1d4e89" stroke-width="0.5" opacity="0.5"/>
+        <line x1="0" y1="158" x2="1920" y2="158" stroke="#2563eb" stroke-width="0.35" stroke-dasharray="6 6" opacity="0.4"/>
+        <line x1="0" y1="112" x2="1920" y2="112" stroke="#2563eb" stroke-width="0.3" stroke-dasharray="4 8" opacity="0.35"/>
+
+        <!-- Continuous Single-Line Mumbai Skyline -->
+        <path d="M 0 196 H 64
+                 V 168 H 74 V 150 H 88 V 156 H 96 V 168 H 106
+                 V 144 H 116 V 168 H 124
+                 V 136 H 136 V 168 H 146
+                 V 146 H 160 V 172 H 170
+                 V 156 H 184 V 162 H 194 V 134 H 204 V 126 L 210 120 L 216 126 V 134 H 222 V 168 H 236
+                 V 142 H 246 V 168 H 254 V 138 H 264 V 168 H 276
+                 V 126 H 294 V 170 H 304
+                 V 136 H 314 V 166 H 322 V 122 H 340 V 164 H 352
+                 V 148 H 370 V 168 H 382 V 154 H 394 V 166 H 408
+                 V 120 H 442 V 158 H 458
+                 V 144 H 474 V 152 H 486 V 136 H 502 V 150 H 516
+                 V 134 H 526 V 124 L 532 114 L 538 124 V 134 H 546 V 148 H 566
+                 V 132 H 584 V 142 H 598
+                 V 52 L 606 34 L 614 26 L 614 14 H 616 V 26 L 624 34 L 632 52 V 142 H 662
+                 V 48 L 670 30 L 678 22 V 8 H 680 V 22 L 688 30 L 696 48 V 142 H 726
+                 V 126 H 742 V 138 H 756
+                 V 112 H 778 V 146 H 790
+                 V 124 H 812 V 132 H 830 V 148 H 846
+                 V 118 H 866 V 136 H 882
+                 V 144 H 912 V 136 H 938 V 146 H 964
+                 V 122 H 982 V 142 H 996
+                 V 134 H 1018 V 118 H 1034 V 138 H 1048
+                 V 96 H 1068 V 104 H 1082 V 134 H 1106
+                 V 128 H 1128 V 136 H 1148 V 146 H 1172
+                 V 138 H 1196 V 148 H 1218
+                 V 112 L 1224 92 L 1230 68 L 1236 92 L 1242 112 V 148 H 1258
+                 V 134 H 1272 V 126 L 1276 120 L 1280 126 V 134 H 1296 V 144 H 1318
+                 V 136 H 1336 V 144 H 1358
+                 V 130 H 1368 V 120 L 1378 104 L 1386 96 V 84 H 1388 V 96 L 1396 104 L 1406 120 V 130 H 1418
+                 V 144 H 1438 V 136 H 1456 V 146 H 1480
+                 V 128 H 1502 V 142 H 1524
+                 V 92 H 1536 V 96 H 1582 V 92 H 1594 V 150 H 1624
+                 V 136 H 1648 V 144 H 1672
+                 V 126 H 1682 V 116 L 1688 108 L 1694 116 V 126 H 1714 V 134 H 1732
+                 V 126 H 1742 V 114 L 1748 106 L 1754 114 V 126 H 1766 V 148 H 1804
+                 V 132 H 1838 V 150 H 1874 V 164 H 1920 V 196 H 0"
+              stroke="#0b1f3a" stroke-width="1.3" stroke-linejoin="miter" stroke-linecap="square" />
+
+        <!-- Subtle Inner CAD Detailing -->
+        <g stroke="#2563eb" stroke-width="0.65" opacity="0.55">
+          <line x1="615" y1="34" x2="615" y2="142"/>
+          <line x1="679" y1="30" x2="679" y2="142"/>
+          <line x1="598" y1="74" x2="632" y2="74"/>
+          <line x1="598" y1="102" x2="632" y2="102"/>
+          <line x1="662" y1="72" x2="696" y2="72"/>
+          <line x1="662" y1="100" x2="696" y2="100"/>
+          <line x1="1230" y1="112" x2="1230" y2="148" stroke-dasharray="3 3"/>
+          <line x1="1387" y1="104" x2="1387" y2="144" stroke-dasharray="3 3"/>
+          <line x1="1548" y1="96" x2="1548" y2="150"/>
+          <line x1="1570" y1="96" x2="1570" y2="150"/>
+          <line x1="1524" y1="118" x2="1594" y2="118"/>
+        </g>
+
+        <!-- Minimal Line-Circle Trees along Background Datum -->
+        <g stroke="#1d4e89" stroke-width="0.85" opacity="0.65">
+          <circle cx="92" cy="184" r="7" fill="#ffffff"/>
+          <line x1="92" y1="184" x2="92" y2="196"/>
+          <circle cx="358" cy="185" r="6" fill="#ffffff"/>
+          <line x1="358" y1="185" x2="358" y2="196"/>
+          <circle cx="572" cy="182" r="8" fill="#ffffff"/>
+          <line x1="572" y1="182" x2="572" y2="196"/>
+          <circle cx="924" cy="185" r="6.5" fill="#ffffff"/>
+          <line x1="924" y1="185" x2="924" y2="196"/>
+          <circle cx="1180" cy="183" r="7.5" fill="#ffffff"/>
+          <line x1="1180" y1="183" x2="1180" y2="196"/>
+          <circle cx="1468" cy="184" r="7" fill="#ffffff"/>
+          <line x1="1468" y1="184" x2="1468" y2="196"/>
+          <circle cx="1792" cy="185" r="6.5" fill="#ffffff"/>
+          <line x1="1792" y1="185" x2="1792" y2="196"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
   <header class="topbar">
     <a href="#top" class="brand-box">
       Shailesh<br />Gupta
     </a>
-    <ul class="nav-center" aria-label="Primary navigation">
-      <li><a href="#timeline">Timeline</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#credentials">Education</a></li>
-    </ul>
-
+    <nav aria-label="Primary navigation" style="display:flex;align-items:center;min-width:0;">
+      <ul class="nav-center" style="width:100%;">
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Education</a></li>
+      </ul>
+    </nav>
+    <div class="nav-action">
+      <a class="btn-contact-nav" href="mailto:shaileshgupta00586@gmail.com">Contact</a>
+    </div>
   </header>
 
-  <!-- 50/50 Split Hero -->
+  <!-- 50/50 Split Hero with Enlarged Detailed Architectural Skyline & Line-Circle Trees -->
   <section id="top" class="split-hero" aria-label="Introduction">
     <div class="hero-left pat-lines-med">
       <div class="hero-eyebrow">Project Architect &bull; Visualizer &bull; Thane, Maharashtra</div>
@@ -1177,28 +1078,267 @@
     </div>
 
     <div class="hero-right pat-navy-grid" aria-hidden="true">
-      <!-- Pure Lines & Circles Architectural Blueprint SVG -->
-      <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="210" cy="170" r="142" stroke="#1d4e89" stroke-width="1.2" />
-        <circle cx="210" cy="170" r="108" stroke="#2563eb" stroke-width="1.4" />
-        <circle cx="210" cy="170" r="74" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5 5" />
-        <circle cx="210" cy="170" r="38" stroke="#0b1f3a" stroke-width="1.1" opacity="0.85" />
-        <circle cx="210" cy="170" r="4" stroke="#071326" stroke-width="1.3" />
-        <line x1="20" y1="170" x2="400" y2="170" stroke="#2563eb" stroke-width="1" opacity="0.8" />
-        <line x1="210" y1="12" x2="210" y2="328" stroke="#2563eb" stroke-width="1" opacity="0.8" />
-        <line x1="80" y1="40" x2="340" y2="300" stroke="#1d4e89" stroke-width="0.9" />
-        <line x1="340" y1="40" x2="80" y2="300" stroke="#1d4e89" stroke-width="0.9" />
-        <circle cx="102" cy="170" r="10" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="318" cy="170" r="10" stroke="#2563eb" stroke-width="1.2" />
-        <circle cx="210" cy="62" r="10" stroke="#2b6cb0" stroke-width="1.2" />
-        <circle cx="210" cy="278" r="10" stroke="#2b6cb0" stroke-width="1.2" />
+      <!-- Enlarged & Highly Detailed Architectural Skyline SVG with Window Grids, Cranes, Bridge & Line-Circle Trees -->
+      <svg class="hero-skyline-svg" viewBox="0 0 840 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detailed architectural city skyline with stepped skyscrapers, spires, cranes, waterfront bridge, and minimalist line-circle trees">
+        <!-- Layered Architectural Sun & Orbit Guides -->
+        <circle cx="420" cy="368" r="268" stroke="#2563eb" stroke-width="1.2" opacity="0.24" stroke-dasharray="8 6"/>
+        <path d="M 186 368 A 234 234 0 0 1 654 368" stroke="#2563eb" stroke-width="1.8" fill="rgba(37, 99, 235, 0.055)"/>
+        <path d="M 232 368 A 188 188 0 0 1 608 368" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.72"/>
+        <path d="M 284 368 A 136 136 0 0 1 556 368" stroke="#2b6cb0" stroke-width="1.0" opacity="0.55"/>
+
+        <!-- Subtle Elevation Grid Lines & CAD Callouts -->
+        <g stroke="#1d4e89" stroke-width="0.6" stroke-dasharray="4 6" opacity="0.38">
+          <line x1="20" y1="308" x2="820" y2="308"/>
+          <line x1="20" y1="228" x2="820" y2="228"/>
+          <line x1="20" y1="148" x2="820" y2="148"/>
+        </g>
+        <g fill="#1d4e89" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" opacity="0.72">
+          <text x="18" y="303">+18M</text>
+          <text x="18" y="223">+42M</text>
+          <text x="18" y="143">+78M</text>
+        </g>
+
+        <!-- Distant Background Layer (Soft Depth) -->
+        <g stroke="#2b6cb0" stroke-width="1.0" fill="rgba(37, 99, 235, 0.045)" opacity="0.82">
+          <rect x="64" y="264" width="38" height="104"/>
+          <rect x="138" y="218" width="44" height="150"/>
+          <polygon points="212,248 212,368 256,368 256,222"/>
+          <rect x="318" y="182" width="48" height="186"/>
+          <rect x="470" y="196" width="52" height="172"/>
+          <polygon points="562,216 562,368 606,368 606,244"/>
+          <rect x="652" y="228" width="46" height="140"/>
+          <rect x="738" y="262" width="42" height="106"/>
+        </g>
+
+        <!-- Distant Cable-Stayed Bridge Hint (Left Horizon) -->
+        <g stroke="#1d4e89" stroke-width="1.0" opacity="0.58">
+          <line x1="16" y1="336" x2="188" y2="336" stroke-width="1.3"/>
+          <line x1="68" y1="274" x2="68" y2="368" stroke-width="1.8"/>
+          <path d="M 68 282 L 26 336 M 68 282 L 42 336 M 68 282 L 56 336 M 68 282 L 84 336 M 68 282 L 102 336 M 68 282 L 122 336" stroke-width="0.75"/>
+        </g>
+
+        <!-- Construction Tower Crane (Mid-Right Detail) -->
+        <g stroke="#0b1f3a" stroke-width="1.1" opacity="0.88">
+          <rect x="614" y="128" width="9" height="240" fill="rgba(255,255,255,0.6)"/>
+          <line x1="614" y1="150" x2="623" y2="162"/>
+          <line x1="623" y1="150" x2="614" y2="162"/>
+          <line x1="614" y1="176" x2="623" y2="188"/>
+          <line x1="623" y1="176" x2="614" y2="188"/>
+          <line x1="614" y1="202" x2="623" y2="214"/>
+          <line x1="572" y1="130" x2="678" y2="122" stroke-width="1.6"/>
+          <line x1="618" y1="112" x2="674" y2="122" stroke-width="0.85"/>
+          <line x1="618" y1="112" x2="574" y2="130" stroke-width="0.85"/>
+          <rect x="574" y="126" width="12" height="6" fill="#0b1f3a"/>
+          <line x1="664" y1="123" x2="664" y2="178" stroke-width="0.9"/>
+          <rect x="659" y="178" width="10" height="8" fill="#ffffff"/>
+        </g>
+
+        <!-- Main Foreground Architectural Skyline -->
+        <!-- Left Stepped Modern Tower -->
+        <g stroke="#071326" stroke-width="1.6" fill="#ffffff">
+          <rect x="86" y="246" width="54" height="122"/>
+          <rect x="96" y="218" width="34" height="28"/>
+          <line x1="113" y1="194" x2="113" y2="218" stroke-width="1.4"/>
+        </g>
+        <!-- Window Grid -->
+        <g stroke="#2563eb" stroke-width="0.8" opacity="0.78">
+          <line x1="95" y1="258" x2="95" y2="358"/>
+          <line x1="104" y1="258" x2="104" y2="358"/>
+          <line x1="113" y1="258" x2="113" y2="358"/>
+          <line x1="122" y1="258" x2="122" y2="358"/>
+          <line x1="131" y1="258" x2="131" y2="358"/>
+          <line x1="90" y1="268" x2="136" y2="268"/>
+          <line x1="90" y1="286" x2="136" y2="286"/>
+          <line x1="90" y1="304" x2="136" y2="304"/>
+          <line x1="90" y1="322" x2="136" y2="322"/>
+          <line x1="90" y1="340" x2="136" y2="340"/>
+        </g>
+
+        <!-- Slanted Contemporary Skyscraper -->
+        <g stroke="#071326" stroke-width="1.6" fill="#ffffff">
+          <polygon points="164,196 226,172 226,368 164,368"/>
+          <line x1="184" y1="189" x2="184" y2="368" stroke="#1d4e89" stroke-width="1"/>
+          <line x1="205" y1="181" x2="205" y2="368" stroke="#1d4e89" stroke-width="1"/>
+        </g>
+        <g stroke="#2563eb" stroke-width="0.75" opacity="0.75">
+          <line x1="164" y1="216" x2="226" y2="200"/>
+          <line x1="164" y1="238" x2="226" y2="222"/>
+          <line x1="164" y1="260" x2="226" y2="244"/>
+          <line x1="164" y1="282" x2="226" y2="266"/>
+          <line x1="164" y1="304" x2="226" y2="288"/>
+          <line x1="164" y1="326" x2="226" y2="310"/>
+          <line x1="164" y1="348" x2="226" y2="332"/>
+        </g>
+
+        <!-- Heritage-Inspired Mid-Rise Block with Arched Windows -->
+        <g stroke="#0b1f3a" stroke-width="1.5" fill="#ffffff">
+          <rect x="242" y="254" width="66" height="114"/>
+          <rect x="252" y="242" width="46" height="12"/>
+          <line x1="242" y1="284" x2="308" y2="284" stroke-width="1"/>
+          <line x1="242" y1="316" x2="308" y2="316" stroke-width="1"/>
+        </g>
+        <g stroke="#2563eb" stroke-width="0.9" fill="none">
+          <path d="M 252 280 V 268 A 5 5 0 0 1 262 268 V 280"/>
+          <path d="M 270 280 V 268 A 5 5 0 0 1 280 268 V 280"/>
+          <path d="M 288 280 V 268 A 5 5 0 0 1 298 268 V 280"/>
+          <path d="M 252 312 V 300 A 5 5 0 0 1 262 300 V 312"/>
+          <path d="M 270 312 V 300 A 5 5 0 0 1 280 300 V 312"/>
+          <path d="M 288 312 V 300 A 5 5 0 0 1 298 300 V 312"/>
+        </g>
+
+        <!-- Iconic Twin Stepped Landmark Towers with Spires -->
+        <!-- Tower A -->
+        <g stroke="#071326" stroke-width="1.8" fill="#ffffff">
+          <rect x="336" y="138" width="48" height="230"/>
+          <rect x="344" y="106" width="32" height="32"/>
+          <polygon points="348,106 360,78 372,106"/>
+          <line x1="360" y1="38" x2="360" y2="78" stroke-width="1.6"/>
+        </g>
+        <g stroke="#2563eb" stroke-width="0.85" opacity="0.82">
+          <line x1="348" y1="138" x2="348" y2="368"/>
+          <line x1="360" y1="106" x2="360" y2="368"/>
+          <line x1="372" y1="138" x2="372" y2="368"/>
+          <line x1="336" y1="164" x2="384" y2="164"/>
+          <line x1="336" y1="190" x2="384" y2="190"/>
+          <line x1="336" y1="216" x2="384" y2="216"/>
+          <line x1="336" y1="242" x2="384" y2="242"/>
+          <line x1="336" y1="268" x2="384" y2="268"/>
+          <line x1="336" y1="294" x2="384" y2="294"/>
+          <line x1="336" y1="320" x2="384" y2="320"/>
+          <line x1="336" y1="346" x2="384" y2="346"/>
+        </g>
+
+        <!-- Tower B (Central Tallest Peak) -->
+        <g stroke="#071326" stroke-width="1.8" fill="#ffffff">
+          <rect x="404" y="114" width="56" height="254"/>
+          <rect x="414" y="86" width="36" height="28"/>
+          <rect x="422" y="66" width="20" height="20"/>
+          <polygon points="424,66 432,42 440,66"/>
+          <line x1="432" y1="18" x2="432" y2="42" stroke-width="1.8"/>
+        </g>
+        <!-- Tower B Horizontal Louvers & Vertical Mullions -->
+        <g stroke="#1d4e89" stroke-width="0.85" opacity="0.82">
+          <line x1="418" y1="114" x2="418" y2="368"/>
+          <line x1="432" y1="86" x2="432" y2="368"/>
+          <line x1="446" y1="114" x2="446" y2="368"/>
+          <line x1="404" y1="142" x2="460" y2="142"/>
+          <line x1="404" y1="168" x2="460" y2="168"/>
+          <line x1="404" y1="194" x2="460" y2="194"/>
+          <line x1="404" y1="220" x2="460" y2="220"/>
+          <line x1="404" y1="246" x2="460" y2="246"/>
+          <line x1="404" y1="272" x2="460" y2="272"/>
+          <line x1="404" y1="298" x2="460" y2="298"/>
+          <line x1="404" y1="324" x2="460" y2="324"/>
+          <line x1="404" y1="350" x2="460" y2="350"/>
+        </g>
+
+        <!-- Skybridge Connecting Twin Towers -->
+        <rect x="384" y="210" width="20" height="10" fill="#2563eb" opacity="0.18" stroke="#071326" stroke-width="1.3"/>
+
+        <!-- Stepped Diagrid / Commercial Tower (Right Center) -->
+        <g stroke="#071326" stroke-width="1.6" fill="#ffffff">
+          <rect x="492" y="182" width="68" height="186"/>
+          <polygon points="502,182 526,154 550,182"/>
+        </g>
+        <!-- Diagrid Pattern -->
+        <g stroke="#2563eb" stroke-width="0.8" opacity="0.72">
+          <path d="M 492 204 L 560 272 M 492 248 L 560 316 M 492 292 L 560 360 M 516 182 L 560 226"/>
+          <path d="M 560 204 L 492 272 M 560 248 L 492 316 M 560 292 L 492 360 M 536 182 L 492 226"/>
+        </g>
+
+        <!-- Domed Cultural Pavilion -->
+        <g stroke="#071326" stroke-width="1.5" fill="#ffffff">
+          <rect x="588" y="286" width="84" height="82"/>
+          <path d="M 600 286 A 30 28 0 0 1 660 286 Z" fill="rgba(37, 99, 235, 0.08)"/>
+          <line x1="630" y1="242" x2="630" y2="258" stroke-width="1.4"/>
+        </g>
+        <g stroke="#1d4e89" stroke-width="0.9">
+          <line x1="604" y1="286" x2="604" y2="368"/>
+          <line x1="621" y1="286" x2="621" y2="368"/>
+          <line x1="639" y1="286" x2="639" y2="368"/>
+          <line x1="656" y1="286" x2="656" y2="368"/>
+        </g>
+
+        <!-- Far Right Modern Cantilevered Tower -->
+        <g stroke="#071326" stroke-width="1.6" fill="#ffffff">
+          <rect x="698" y="210" width="54" height="158"/>
+          <rect x="688" y="244" width="64" height="24"/>
+        </g>
+        <g stroke="#2563eb" stroke-width="0.8" opacity="0.75">
+          <line x1="712" y1="210" x2="712" y2="368"/>
+          <line x1="726" y1="210" x2="726" y2="368"/>
+          <line x1="740" y1="210" x2="740" y2="368"/>
+          <line x1="698" y1="228" x2="752" y2="228"/>
+          <line x1="698" y1="286" x2="752" y2="286"/>
+          <line x1="698" y1="308" x2="752" y2="308"/>
+          <line x1="698" y1="330" x2="752" y2="330"/>
+          <line x1="698" y1="352" x2="752" y2="352"/>
+        </g>
+
+        <!-- Minimalist Architectural Line-Circle Trees along Foreground Promenade -->
+        <g stroke="#071326" stroke-width="1.35" stroke-linecap="round">
+          <!-- Left Tree Cluster -->
+          <circle cx="42" cy="340" r="15" fill="#ffffff"/>
+          <circle cx="42" cy="340" r="9.5" stroke="#2563eb" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
+          <line x1="42" y1="336" x2="42" y2="368"/>
+          <line x1="42" y1="348" x2="36" y2="342" stroke="#1d4e89" stroke-width="1"/>
+          <line x1="42" y1="346" x2="48" y2="340" stroke="#1d4e89" stroke-width="1"/>
+
+          <circle cx="68" cy="348" r="11" fill="#ffffff"/>
+          <line x1="68" y1="344" x2="68" y2="368"/>
+
+          <!-- Mid-Left Promenade Trees -->
+          <circle cx="152" cy="346" r="12" fill="#ffffff"/>
+          <circle cx="152" cy="346" r="7" stroke="#2563eb" stroke-width="0.75" fill="none"/>
+          <line x1="152" y1="342" x2="152" y2="368"/>
+
+          <circle cx="234" cy="350" r="9.5" fill="#ffffff"/>
+          <line x1="234" y1="346" x2="234" y2="368"/>
+
+          <!-- Central Plaza Trees -->
+          <circle cx="322" cy="344" r="13" fill="#ffffff"/>
+          <circle cx="322" cy="344" r="8" stroke="#2563eb" stroke-width="0.8" fill="none"/>
+          <line x1="322" y1="339" x2="322" y2="368"/>
+          <line x1="322" y1="350" x2="317" y2="345" stroke="#1d4e89" stroke-width="0.9"/>
+
+          <circle cx="394" cy="351" r="9" fill="#ffffff"/>
+          <line x1="394" y1="348" x2="394" y2="368"/>
+
+          <circle cx="476" cy="343" r="14" fill="#ffffff"/>
+          <circle cx="476" cy="343" r="8.5" stroke="#2563eb" stroke-width="0.8" fill="none" stroke-dasharray="3 2"/>
+          <line x1="476" y1="338" x2="476" y2="368"/>
+          <line x1="476" y1="349" x2="482" y2="343" stroke="#1d4e89" stroke-width="0.9"/>
+
+          <!-- Right Pavilion Trees -->
+          <circle cx="574" cy="347" r="11.5" fill="#ffffff"/>
+          <line x1="574" y1="343" x2="574" y2="368"/>
+
+          <circle cx="684" cy="346" r="12.5" fill="#ffffff"/>
+          <circle cx="684" cy="346" r="7.5" stroke="#2563eb" stroke-width="0.8" fill="none"/>
+          <line x1="684" y1="341" x2="684" y2="368"/>
+
+          <circle cx="774" cy="342" r="14.5" fill="#ffffff"/>
+          <circle cx="774" cy="342" r="9" stroke="#2563eb" stroke-width="0.8" fill="none"/>
+          <line x1="774" y1="337" x2="774" y2="368"/>
+          <line x1="774" y1="348" x2="768" y2="342" stroke="#1d4e89" stroke-width="0.9"/>
+
+          <circle cx="802" cy="350" r="10" fill="#ffffff"/>
+          <line x1="802" y1="347" x2="802" y2="368"/>
+        </g>
+
+        <!-- Ground Datum & Waterfront Reflection Lines -->
+        <line x1="12" y1="368" x2="828" y2="368" stroke="#071326" stroke-width="2"/>
+        <g stroke="#2563eb" stroke-width="1.1" opacity="0.48">
+          <line x1="40" y1="382" x2="210" y2="382"/>
+          <line x1="260" y1="382" x2="560" y2="382"/>
+          <line x1="610" y1="382" x2="795" y2="382"/>
+          <line x1="110" y1="396" x2="340" y2="396" opacity="0.7"/>
+          <line x1="390" y1="396" x2="680" y2="396" opacity="0.7"/>
+          <line x1="220" y1="410" x2="520" y2="410" opacity="0.45"/>
+        </g>
+        <text x="420" y="438" text-anchor="middle" fill="#1d4e89" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" opacity="0.78">ELEVATION STUDY &bull; MUMBAI &amp; THANE</text>
       </svg>
-      <a href="#timeline" class="scroll-cue" aria-label="Scroll down to explore">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12l7 7 7-7"/>
-        </svg>
-      </a>
+
       <div class="hero-caption">Thane, Maharashtra &bull; Architecture &amp; Media</div>
     </div>
   </section>
@@ -1242,29 +1382,29 @@
           <span class="timeline-item-role"><strong>Project Architect</strong> &middot; Studio Padmini Pandey</span>
           <span class="timeline-item-meta">Jan 2026 – Present <span class="duration-pill">12 mos</span></span>
         </li>
-        <li class="timeline-item arch-highlight-row">
-          <span class="timeline-item-role"><strong>Architect</strong> &middot; AKA Consultancy</span>
-          <span class="timeline-item-meta">Jan 2025 – Aug 2025 <span class="duration-pill">8 mos</span></span>
-        </li>
-        <li class="timeline-item">
-          <span class="timeline-item-role"><strong>Video Editor</strong> &middot; Aisect Limited</span>
-          <span class="timeline-item-meta">May 2023 – Jan 2025 <span class="duration-pill">21 mos</span></span>
-        </li>
-        <li class="timeline-item">
-          <span class="timeline-item-role"><strong>Architect &amp; Visualizer</strong> &middot; Independent Practice</span>
-          <span class="timeline-item-meta">May 2019 – Jun 2022 <span class="duration-pill">38 mos</span></span>
-        </li>
         <li class="timeline-item">
           <span class="timeline-item-role"><strong>India Fellow</strong> &middot; Agragamee</span>
           <span class="timeline-item-meta">Mar 2018 – Apr 2019 <span class="duration-pill">14 mos</span></span>
+        </li>
+        <li class="timeline-item arch-highlight-row">
+          <span class="timeline-item-role"><strong>Architect</strong> &middot; AKA Consultancy</span>
+          <span class="timeline-item-meta">Jan 2025 – Aug 2025 <span class="duration-pill">8 mos</span></span>
         </li>
         <li class="timeline-item">
           <span class="timeline-item-role"><strong>Freelancer</strong> &middot; Graphic Design &amp; Architecture</span>
           <span class="timeline-item-meta">Jul 2016 – Jan 2018 <span class="duration-pill">19 mos</span></span>
         </li>
         <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Video Editor</strong> &middot; Aisect Limited</span>
+          <span class="timeline-item-meta">May 2023 – Jan 2025 <span class="duration-pill">21 mos</span></span>
+        </li>
+        <li class="timeline-item">
           <span class="timeline-item-role"><strong>Assistant Professor</strong> &middot; Architecture Faculty</span>
           <span class="timeline-item-meta">Jan 2016 – Apr 2016 <span class="duration-pill">4 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Architect &amp; Visualizer</strong> &middot; Independent Practice</span>
+          <span class="timeline-item-meta">May 2019 – Jun 2022 <span class="duration-pill">38 mos</span></span>
         </li>
         <li class="timeline-item arch-highlight-row">
           <span class="timeline-item-role"><strong>Junior Architect</strong> &middot; I-Field India</span>
@@ -1272,6 +1412,22 @@
         </li>
       </ul>
     </section>
+
+    <!-- Minimal Line-Circle Tree Divider -->
+    <div class="section-divider-art" aria-hidden="true">
+      <div class="divider-line"></div>
+      <svg viewBox="0 0 112 30" fill="none">
+        <circle cx="24" cy="12" r="8" stroke="#1d4e89" stroke-width="1" fill="#ffffff"/>
+        <line x1="24" y1="9" x2="24" y2="27" stroke="#071326" stroke-width="1"/>
+        <circle cx="56" cy="10" r="9.5" stroke="#2563eb" stroke-width="1.1" fill="#ffffff"/>
+        <circle cx="56" cy="10" r="5.5" stroke="#1d4e89" stroke-width="0.7" stroke-dasharray="2 2"/>
+        <line x1="56" y1="7" x2="56" y2="27" stroke="#071326" stroke-width="1"/>
+        <circle cx="88" cy="13" r="7.5" stroke="#1d4e89" stroke-width="1" fill="#ffffff"/>
+        <line x1="88" y1="10" x2="88" y2="27" stroke="#071326" stroke-width="1"/>
+        <line x1="4" y1="27" x2="108" y2="27" stroke="#0b1f3a" stroke-width="0.9"/>
+      </svg>
+      <div class="divider-line"></div>
+    </div>
 
     <!-- Experience Section -->
     <section id="experience" class="section-block">
@@ -1404,11 +1560,12 @@
             <span class="tag arch-tag">SketchUp</span>
             <span class="tag arch-tag">Archicad</span>
             <span class="tag arch-tag">Twinmotion</span>
+            <span class="tag arch-tag">Lumion</span>
             <span class="tag">Maya</span>
             <span class="tag">Blender</span>
           </div>
         </div>
-        <div class="skill-col pat-circles-fine">
+        <div class="skill-col pat-circles-fine reveal-on-scroll">
           <h3>Visual, Video &amp; AI</h3>
           <div class="tag-list">
             <span class="tag">After Effects</span>
@@ -1421,7 +1578,7 @@
             <span class="tag">Gemini &amp; ChatGPT</span>
           </div>
         </div>
-        <div class="skill-col pat-navy-grid">
+        <div class="skill-col pat-navy-grid reveal-on-scroll">
           <h3>Strategy &amp; Core</h3>
           <div class="tag-list">
             <span class="tag">Power BI</span>
@@ -1441,7 +1598,7 @@
     <section id="credentials" class="section-block">
       <h2 class="section-heading">Education, Awards &amp; Volunteering</h2>
       <div class="cred-grid">
-        <div class="cred-box pat-circles-fine">
+        <div class="cred-box pat-circles-fine reveal-on-scroll">
           <h3>Education &amp; Certification</h3>
           <ul>
             <li class="cred-arch-item">
@@ -1458,7 +1615,7 @@
             </li>
           </ul>
         </div>
-        <div class="cred-box pat-navy-grid">
+        <div class="cred-box pat-navy-grid reveal-on-scroll">
           <h3>Awards &amp; Volunteering</h3>
           <ul>
             <li class="cred-arch-item">
@@ -1481,7 +1638,7 @@
       </div>
     </section>
 
-    <!-- End of Page Contact CTA (2nd and final Contact Now button) -->
+    <!-- End of Page Contact CTA -->
     <section class="footer-cta-band reveal-on-scroll" aria-label="Get in touch">
       <h3>Let&rsquo;s Build Something Thoughtful</h3>
       <p>Available for architectural projects, hospitality &amp; institutional consulting, 3D visualization, and creative strategy.</p>
@@ -1512,32 +1669,43 @@
       const bar = document.getElementById("scrollProgressBar");
       const ring = document.getElementById("scrollBadgeRing");
       const pct = document.getElementById("scrollBadgePct");
+      const skyTrack = document.getElementById("mumbaiSkylineTrack");
+      let ticking = false;
 
-      function onScroll() {
+      function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
         if (bar) bar.style.width = progress.toFixed(1) + "%";
         if (ring) ring.style.transform = "rotate(" + (progress * 3.6).toFixed(1) + "deg)";
         if (pct) pct.textContent = Math.round(progress) + "%";
+        if (skyTrack) skyTrack.style.transform = "translate3d(" + (-(progress * 0.16)).toFixed(2) + "%, 0, 0)";
+        ticking = false;
       }
 
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScrollUI();
 
+      // Scroll-reveal observer
       const reveals = document.querySelectorAll(".reveal-on-scroll");
       if ("IntersectionObserver" in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
               obs.unobserve(entry.target);
             }
           });
         }, { threshold: 0.08 });
-        reveals.forEach((el) => obs.observe(el));
+        reveals.forEach(function (el) { obs.observe(el); });
       } else {
-        reveals.forEach((el) => el.classList.add("is-visible"));
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
       }
     })();
   </script>
