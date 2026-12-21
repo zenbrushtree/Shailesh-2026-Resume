@@ -9,16 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Strictly Navy Blue & Medium Blue Palette */
+      /* Strict Palette: White Base, Deep Navy & Medium Blue Text/Lines */
       --navy-deep: #071326;
       --navy: #0b1f3a;
       --navy-mid: #102a4e;
       --blue-med-dark: #1d4e89;
       --blue-med: #2563eb;
-      --blue-border: #1d4e89;
-      --ink: #f8fafc;
-      --ink-soft: #cbd5e1;
-      --ink-muted: #93b4dc;
+      --blue-med-soft: #2b6cb0;
+      --white: #ffffff;
       --border-w: 2px;
     }
 
@@ -34,33 +32,17 @@
 
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      line-height: 1.6;
+      color: var(--navy);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      /* Full-page architectural geometric pattern (no solid fills) */
-      background-color: var(--navy-deep);
+      /* White background with delicate geometric lines & circles */
+      background-color: var(--white);
       background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(37, 99, 235, 0.10) 0px,
-          rgba(37, 99, 235, 0.10) 1px,
-          transparent 1px,
-          transparent 40px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(37, 99, 235, 0.10) 0px,
-          rgba(37, 99, 235, 0.10) 1px,
-          transparent 1px,
-          transparent 40px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          var(--navy-deep) 0px,
-          var(--navy-deep) 24px,
-          var(--navy) 24px,
-          var(--navy) 48px
-        );
+        radial-gradient(circle at 20px 20px, transparent 10px, rgba(37, 99, 235, 0.08) 10px, rgba(37, 99, 235, 0.08) 11px, transparent 11px),
+        radial-gradient(circle at 60px 60px, transparent 16px, rgba(29, 78, 137, 0.08) 16px, rgba(29, 78, 137, 0.08) 17px, transparent 17px),
+        linear-gradient(to right, rgba(43, 108, 176, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(43, 108, 176, 0.06) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 40px 40px, 40px 40px;
     }
 
     a {
@@ -68,102 +50,65 @@
       text-decoration: none;
     }
 
-    /* Reusable Geometric Surface Patterns */
-    .pat-med {
+    /* Delicate Lines & Circles Surface Classes on White */
+    .pat-lines-med {
+      background-color: var(--white);
       background-image:
-        repeating-linear-gradient(
-          45deg,
-          rgba(11, 31, 58, 0.22) 0px,
-          rgba(11, 31, 58, 0.22) 1px,
-          transparent 1px,
-          transparent 12px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(37, 99, 235, 0.94) 0px,
-          rgba(37, 99, 235, 0.94) 14px,
-          rgba(29, 78, 137, 0.96) 14px,
-          rgba(29, 78, 137, 0.96) 28px
-        );
+        radial-gradient(circle at 100% 0%, transparent 90px, rgba(37, 99, 235, 0.14) 90px, rgba(37, 99, 235, 0.14) 91px, transparent 91px),
+        radial-gradient(circle at 100% 0%, transparent 150px, rgba(43, 108, 176, 0.12) 150px, rgba(43, 108, 176, 0.12) 151px, transparent 151px),
+        radial-gradient(circle at 100% 0%, transparent 210px, rgba(29, 78, 137, 0.10) 210px, rgba(29, 78, 137, 0.10) 211px, transparent 211px),
+        linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
-    .pat-navy {
+    .pat-navy-grid {
+      background-color: var(--white);
       background-image:
-        repeating-linear-gradient(
-          30deg,
-          rgba(37, 99, 235, 0.13) 0px,
-          rgba(37, 99, 235, 0.13) 1px,
-          transparent 1px,
-          transparent 24px
-        ),
-        repeating-linear-gradient(
-          150deg,
-          rgba(37, 99, 235, 0.13) 0px,
-          rgba(37, 99, 235, 0.13) 1px,
-          transparent 1px,
-          transparent 24px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(11, 31, 58, 0.96) 0px,
-          rgba(11, 31, 58, 0.96) 16px,
-          rgba(16, 42, 78, 0.96) 16px,
-          rgba(16, 42, 78, 0.96) 32px
-        );
+        radial-gradient(circle at 24px 24px, transparent 5px, rgba(43, 108, 176, 0.11) 5px, rgba(43, 108, 176, 0.11) 6px, transparent 6px),
+        linear-gradient(to right, rgba(29, 78, 137, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 137, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px, 48px 48px, 48px 48px;
     }
 
-    .pat-dots {
+    .pat-circles-fine {
+      background-color: var(--white);
       background-image:
-        radial-gradient(rgba(37, 99, 235, 0.32) 1.2px, transparent 1.2px),
-        repeating-linear-gradient(
-          135deg,
-          rgba(11, 31, 58, 0.94) 0px,
-          rgba(11, 31, 58, 0.94) 12px,
-          rgba(29, 78, 137, 0.28) 12px,
-          rgba(29, 78, 137, 0.28) 24px
-        );
-      background-size: 16px 16px, 100% 100%;
+        radial-gradient(circle at 0 0, transparent 18px, rgba(37, 99, 235, 0.09) 18px, rgba(37, 99, 235, 0.09) 19px, transparent 19px),
+        radial-gradient(circle at 36px 36px, transparent 18px, rgba(43, 108, 176, 0.08) 18px, rgba(43, 108, 176, 0.08) 19px, transparent 19px);
+      background-size: 72px 72px;
     }
 
     /* ===========================
-       1. STRUCTURED EDITORIAL TOP BAR (C40 Reference)
+       1. STRUCTURED EDITORIAL TOP BAR
        =========================== */
     .topbar {
       display: grid;
-      grid-template-columns: auto 1fr auto;
-      border-bottom: var(--border-w) solid var(--blue-border);
+      grid-template-columns: auto 1fr;
+      border-bottom: var(--border-w) solid var(--navy);
       position: sticky;
       top: 0;
       z-index: 100;
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(7, 19, 38, 0.97) 0px,
-        rgba(7, 19, 38, 0.97) 18px,
-        rgba(11, 31, 58, 0.97) 18px,
-        rgba(11, 31, 58, 0.97) 36px
-      );
+      background-color: var(--white);
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-size: 40px 100%;
       backdrop-filter: blur(8px);
     }
 
     .brand-box {
       padding: 1rem 1.75rem;
-      border-right: var(--border-w) solid var(--blue-border);
+      border-right: var(--border-w) solid var(--navy);
       font-family: "Space Grotesk", sans-serif;
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       line-height: 1.15;
+      color: var(--navy-deep);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(16, 42, 78, 0.85) 0px,
-        rgba(16, 42, 78, 0.85) 8px,
-        rgba(11, 31, 58, 0.95) 8px,
-        rgba(11, 31, 58, 0.95) 16px
-      );
     }
 
     .nav-center {
@@ -180,23 +125,22 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ink-soft);
+      color: var(--navy);
       padding: 0.35rem 0;
       border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-center a:hover {
-      color: #ffffff;
+      color: var(--blue-med);
       border-bottom-color: var(--blue-med);
     }
 
     .nav-action {
-      border-left: var(--border-w) solid var(--blue-border);
+      border-left: var(--border-w) solid var(--navy);
       display: flex;
       align-items: center;
       padding: 0 1.75rem;
-      gap: 1rem;
     }
 
     .btn-contact-nav {
@@ -204,29 +148,34 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #ffffff;
-      padding: 0.55rem 1.15rem;
-      border: 1.5px solid rgba(147, 180, 220, 0.65);
-      transition: transform 0.15s ease;
+      color: var(--navy-deep);
+      padding: 0.55rem 1.2rem;
+      border: 1.5px solid var(--blue-med);
+      background-color: var(--white);
+      background-image:
+        radial-gradient(circle at 100% 50%, transparent 18px, rgba(37, 99, 235, 0.18) 18px, rgba(37, 99, 235, 0.18) 19px, transparent 19px);
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-contact-nav:hover {
       transform: translateY(-1px);
+      border-color: var(--navy-deep);
+      color: var(--blue-med);
     }
 
     /* ===========================
-       2. 50/50 SPLIT HERO (C40 Reference)
+       2. 50/50 SPLIT HERO
        =========================== */
     .split-hero {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-bottom: var(--border-w) solid var(--blue-border);
+      border-bottom: var(--border-w) solid var(--navy);
       min-height: 460px;
     }
 
     .hero-left {
       padding: 4rem 3.5rem;
-      border-right: var(--border-w) solid var(--blue-border);
+      border-right: var(--border-w) solid var(--navy);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -237,7 +186,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: #dbeafe;
+      color: var(--blue-med-dark);
       margin-bottom: 1rem;
     }
 
@@ -247,14 +196,14 @@
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--navy-deep);
       margin-bottom: 1.35rem;
     }
 
     .hero-left p {
       font-size: 1.02rem;
-      line-height: 1.65;
-      color: #eff6ff;
+      line-height: 1.7;
+      color: var(--navy);
       max-width: 50ch;
       margin-bottom: 2rem;
     }
@@ -263,7 +212,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .btn-cta-hero {
@@ -275,26 +224,26 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(7, 19, 38, 0.92) 0px,
-        rgba(7, 19, 38, 0.92) 8px,
-        rgba(16, 42, 78, 0.95) 8px,
-        rgba(16, 42, 78, 0.95) 16px
-      );
-      transition: transform 0.15s ease;
+      color: var(--navy-deep);
+      border: 2px solid var(--navy-deep);
+      background-color: var(--white);
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.10) 1px, transparent 1px);
+      background-size: 16px 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-cta-hero:hover {
       transform: translateY(-2px);
+      border-color: var(--blue-med);
+      color: var(--blue-med);
     }
 
     .hero-meta-line {
       font-size: 0.86rem;
       font-weight: 600;
-      color: #dbeafe;
+      color: var(--blue-med-dark);
     }
 
     .hero-right {
@@ -318,89 +267,144 @@
       bottom: 1rem;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--blue-med-dark);
     }
 
     /* ===========================
-       3. CENTERED FLOATING FILTER BAR (C40 Reference)
+       3. SUMMARY TIMELINE BAR
        =========================== */
-    .filter-wrapper {
-      max-width: 1120px;
-      margin: 2.75rem auto 2rem;
-      padding: 0 1.5rem;
-    }
-
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1.4fr auto 1fr auto;
-      align-items: center;
-      gap: 1.15rem;
-      padding: 1.15rem 1.35rem;
+    .timeline-summary {
+      margin-top: 2.75rem;
       border: var(--border-w) solid var(--blue-med);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(11, 31, 58, 0.96) 0px,
-        rgba(11, 31, 58, 0.96) 12px,
-        rgba(16, 42, 78, 0.96) 12px,
-        rgba(16, 42, 78, 0.96) 24px
-      );
+      padding: 1.75rem 2rem;
     }
 
-    .search-input,
-    .filter-select {
-      width: 100%;
-      padding: 0.72rem 0.95rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: #ffffff;
-      border: var(--border-w) solid var(--blue-border);
-      background-image: repeating-linear-gradient(
-        0deg,
-        rgba(7, 19, 38, 0.92) 0px,
-        rgba(7, 19, 38, 0.92) 10px,
-        rgba(11, 31, 58, 0.92) 10px,
-        rgba(11, 31, 58, 0.92) 20px
-      );
-      outline: none;
+    .timeline-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(29, 78, 137, 0.35);
     }
 
-    .search-input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-input:focus,
-    .filter-select:focus {
-      border-color: var(--blue-med);
-    }
-
-    .filter-select option {
-      background-color: var(--navy-deep);
-      color: #ffffff;
-    }
-
-    .filter-label {
-      font-size: 0.78rem;
-      font-weight: 800;
+    .timeline-summary-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      color: var(--navy-deep);
     }
 
-    .btn-clear {
-      background: transparent;
-      border: none;
-      color: #dbeafe;
-      font-size: 0.86rem;
+    .timeline-total-badge {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border: 1.5px solid var(--blue-med);
+      background-color: var(--white);
+      color: var(--navy-deep);
+      letter-spacing: 0.04em;
+    }
+
+
+    .domain-breakdown {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(29, 78, 137, 0.28);
+    }
+
+    .domain-stat {
+      border: 1.5px solid var(--blue-med-soft);
+      background-color: var(--white);
+      padding: 0.85rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .domain-stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-med-dark);
+    }
+
+    .domain-stat-val {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .domain-stat-sub {
+      font-size: 0.72rem;
       font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0.4rem 0.5rem;
+      color: var(--navy);
+      opacity: 0.78;
     }
 
-    .btn-clear:hover {
-      color: #ffffff;
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      gap: 0.85rem 2rem;
+      list-style: none;
+      direction: ltr;
+    }
+
+    .timeline-list > * {
+      direction: ltr;
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(43, 108, 176, 0.22);
+      font-size: 0.88rem;
+    }
+
+    .timeline-item-role {
+      color: var(--navy);
+    }
+
+    .timeline-item-role strong {
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .timeline-item-meta {
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue-med-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .duration-pill {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.12rem 0.48rem;
+      border: 1px solid var(--blue-med-soft);
+      background-color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      letter-spacing: 0.03em;
     }
 
     /* ===========================
@@ -409,23 +413,23 @@
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.5rem 4rem;
+      padding: 0.5rem 1.5rem 4.5rem;
     }
 
     .section-block {
-      margin-top: 3rem;
+      margin-top: 3.5rem;
     }
 
     .section-heading {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.35rem;
-      border-bottom: var(--border-w) solid var(--blue-med);
+      letter-spacing: 0.05em;
+      color: var(--navy-deep);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--blue-med);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -435,9 +439,9 @@
 
     .section-heading span {
       font-family: "Inter", sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      color: var(--blue-med-dark);
       letter-spacing: 0.06em;
     }
 
@@ -445,21 +449,28 @@
     .exp-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-top: var(--border-w) solid var(--blue-border);
-      border-left: var(--border-w) solid var(--blue-border);
+      border-top: var(--border-w) solid var(--navy);
+      border-left: var(--border-w) solid var(--navy);
     }
 
     .exp-card {
-      padding: 1.75rem 1.85rem;
-      border-right: var(--border-w) solid var(--blue-border);
-      border-bottom: var(--border-w) solid var(--blue-border);
+      padding: 2rem 2rem;
+      border-right: var(--border-w) solid var(--navy);
+      border-bottom: var(--border-w) solid var(--navy);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      position: relative;
+      overflow: hidden;
     }
 
     .exp-card.featured {
       grid-column: span 2;
+    }
+
+    .exp-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .exp-meta {
@@ -469,63 +480,64 @@
       flex-wrap: wrap;
       gap: 0.5rem;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--ink-muted);
+      color: var(--blue-med-dark);
     }
 
     .exp-cat {
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.65rem;
       border: 1px solid var(--blue-med);
-      color: #dbeafe;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(37, 99, 235, 0.28) 0px,
-        rgba(37, 99, 235, 0.28) 6px,
-        rgba(11, 31, 58, 0.5) 6px,
-        rgba(11, 31, 58, 0.5) 12px
-      );
+      color: var(--blue-med-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--white);
     }
 
     .exp-title {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--navy-deep);
     }
 
     .exp-org {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      color: var(--ink-muted);
+      color: var(--blue-med-dark);
     }
 
     .exp-desc {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--navy);
     }
 
     .exp-desc ul {
-      margin-top: 0.4rem;
-      padding-left: 1.15rem;
+      margin-top: 0.45rem;
+      padding-left: 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.35rem;
+    }
+
+    .exp-desc strong {
+      color: var(--navy-deep);
     }
 
     /* Skills 3-Column Grid */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: var(--border-w) solid var(--blue-border);
-      border-left: var(--border-w) solid var(--blue-border);
+      border-top: var(--border-w) solid var(--navy);
+      border-left: var(--border-w) solid var(--navy);
     }
 
     .skill-col {
-      padding: 1.65rem 1.75rem;
-      border-right: var(--border-w) solid var(--blue-border);
-      border-bottom: var(--border-w) solid var(--blue-border);
+      padding: 1.85rem 1.85rem;
+      border-right: var(--border-w) solid var(--navy);
+      border-bottom: var(--border-w) solid var(--navy);
     }
 
     .skill-col h3 {
@@ -533,43 +545,37 @@
       font-size: 1rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #ffffff;
-      margin-bottom: 1rem;
+      color: var(--navy-deep);
+      margin-bottom: 1.15rem;
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .tag {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border: 1px solid var(--blue-med);
-      color: #dbeafe;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(37, 99, 235, 0.22) 0px,
-        rgba(37, 99, 235, 0.22) 5px,
-        rgba(11, 31, 58, 0.65) 5px,
-        rgba(11, 31, 58, 0.65) 10px
-      );
+      padding: 0.35rem 0.72rem;
+      border: 1px solid var(--blue-med-soft);
+      color: var(--navy-deep);
+      background-color: var(--white);
     }
 
     /* Credentials 2-Column Grid */
     .cred-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-top: var(--border-w) solid var(--blue-border);
-      border-left: var(--border-w) solid var(--blue-border);
+      border-top: var(--border-w) solid var(--navy);
+      border-left: var(--border-w) solid var(--navy);
     }
 
     .cred-box {
-      padding: 1.75rem 1.85rem;
-      border-right: var(--border-w) solid var(--blue-border);
-      border-bottom: var(--border-w) solid var(--blue-border);
+      padding: 1.9rem 2rem;
+      border-right: var(--border-w) solid var(--navy);
+      border-bottom: var(--border-w) solid var(--navy);
     }
 
     .cred-box h3 {
@@ -577,41 +583,41 @@
       font-size: 1.05rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 1rem;
-      color: #ffffff;
+      margin-bottom: 1.1rem;
+      color: var(--navy-deep);
     }
 
     .cred-box ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
-      font-size: 0.92rem;
-      color: var(--ink-soft);
+      gap: 1rem;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--navy);
     }
 
     .cred-box strong {
-      color: #ffffff;
+      color: var(--navy-deep);
     }
 
     /* Footer */
     footer {
-      border-top: var(--border-w) solid var(--blue-border);
+      border-top: var(--border-w) solid var(--navy);
       padding: 2rem 1.5rem;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(7, 19, 38, 0.95) 0px,
-        rgba(7, 19, 38, 0.95) 14px,
-        rgba(16, 42, 78, 0.92) 14px,
-        rgba(16, 42, 78, 0.92) 28px
-      );
+      font-size: 0.86rem;
+      color: var(--navy);
+      background-color: var(--white);
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 50% 100%, transparent 140px, rgba(43, 108, 176, 0.12) 140px, rgba(43, 108, 176, 0.12) 141px, transparent 141px);
+      background-size: 40px 100%, 100% 100%;
     }
 
     footer a {
-      color: #dbeafe;
+      color: var(--blue-med-dark);
+      font-weight: 600;
       text-decoration: underline;
     }
 
@@ -628,11 +634,55 @@
       }
       .hero-left {
         border-right: none;
-        border-bottom: var(--border-w) solid var(--blue-border);
+        border-bottom: var(--border-w) solid var(--navy);
         padding: 2.75rem 1.75rem;
       }
-      .filter-bar {
+  
+    .domain-breakdown {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(29, 78, 137, 0.28);
+    }
+
+    .domain-stat {
+      border: 1.5px solid var(--blue-med-soft);
+      background-color: var(--white);
+      padding: 0.85rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .domain-stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-med-dark);
+    }
+
+    .domain-stat-val {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .domain-stat-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy);
+      opacity: 0.78;
+    }
+
+    .timeline-list {
         grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-auto-flow: row;
+        direction: ltr;
       }
       .exp-grid,
       .skills-grid,
@@ -646,7 +696,6 @@
 
     @media print {
       .topbar,
-      .filter-wrapper,
       .hero-right {
         display: none !important;
       }
@@ -657,44 +706,187 @@
       .split-hero {
         grid-template-columns: 1fr;
       }
-      .hero-left,
-      .exp-card,
-      .skill-col,
-      .cred-box,
-      footer {
-        background: #ffffff !important;
-        color: #0b1f3a !important;
-        border-color: #1d4e89 !important;
-      }
-      h1, .exp-title, .skill-col h3, .cred-box h3, .section-heading, .cred-box strong {
-        color: #0b1f3a !important;
-      }
-      .hero-left p, .exp-desc, .cred-box ul, .exp-meta, .exp-org, .tag {
-        color: #1d4e89 !important;
-      }
     }
+
+    /* Scroll Progress Incentive Graphic */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(37, 99, 235, 0.12);
+      z-index: 999;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-deep), var(--blue-med));
+      transition: width 0.08s linear;
+    }
+
+    /* Scroll Down Cue inside Hero */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-med-dark);
+      opacity: 0.9;
+      animation: bounceCue 2.2s infinite ease-in-out;
+    }
+    .scroll-cue svg {
+      width: 18px;
+      height: 18px;
+    }
+    @keyframes bounceCue {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* Floating Scroll-Linked Architectural Drafting Badge */
+    .scroll-badge {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--blue-med);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.10);
+      pointer-events: auto;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .scroll-badge:hover {
+      transform: scale(1.06);
+    }
+    .scroll-badge svg {
+      width: 44px;
+      height: 44px;
+    }
+    .scroll-badge-ring {
+      transform-origin: center;
+      transition: transform 0.1s linear;
+    }
+    .scroll-badge-pct {
+      position: absolute;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architecture Highlighting Everywhere */
+    .arch-highlight {
+      border: 2px solid var(--blue-med) !important;
+      background-color: #f4f8ff !important;
+      box-shadow: inset 4px 0 0 var(--blue-med);
+    }
+    .domain-stat.arch-highlight {
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12), inset 0 3px 0 var(--blue-med);
+    }
+    .domain-stat.arch-highlight .domain-stat-label {
+      color: var(--blue-med);
+    }
+    .timeline-item.arch-highlight-row {
+      background-color: #f4f8ff;
+      padding: 0.45rem 0.65rem;
+      border-left: 3px solid var(--blue-med);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.35);
+    }
+    .exp-cat.arch-cat {
+      background-color: var(--blue-med);
+      color: var(--white);
+      border-color: var(--blue-med);
+    }
+    .skill-col.arch-highlight {
+      background-color: #f4f8ff !important;
+      box-shadow: inset 0 4px 0 var(--blue-med);
+    }
+    .tag.arch-tag {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+    }
+    .cred-arch-item {
+      background-color: #f4f8ff;
+      border-left: 3px solid var(--blue-med);
+      padding: 0.55rem 0.75rem;
+    }
+
+    /* Footer CTA Band (Second Contact Now Button) */
+    .footer-cta-band {
+      margin-top: 3.5rem;
+      padding: 2.5rem 2rem;
+      border: 2px solid var(--navy);
+      background-color: #f4f8ff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .footer-cta-band h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .footer-cta-band p {
+      font-size: 0.96rem;
+      color: var(--navy);
+      max-width: 52ch;
+    }
+
   </style>
 </head>
 <body>
-  <!-- Top Bar (C40 Editorial Grid Structure) -->
+  <!-- Scroll Progress Graphic -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <!-- Top Bar -->
   <header class="topbar">
     <a href="#top" class="brand-box">
       Shailesh<br />Gupta
     </a>
     <ul class="nav-center" aria-label="Primary navigation">
+      <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#credentials">Education</a></li>
-      <li><a href="#credentials">Awards</a></li>
     </ul>
-    <div class="nav-action">
-      <a class="btn-contact-nav pat-med" href="mailto:shaileshgupta00586@gmail.com">Contact Now</a>
-    </div>
+
   </header>
 
   <!-- 50/50 Split Hero -->
   <section id="top" class="split-hero" aria-label="Introduction">
-    <div class="hero-left pat-med">
+    <div class="hero-left pat-lines-med">
       <div class="hero-eyebrow">Project Architect &bull; Visualizer &bull; Thane, Maharashtra</div>
       <h1>Shailesh Gupta</h1>
       <p>
@@ -706,60 +898,115 @@
       </div>
     </div>
 
-    <div class="hero-right pat-navy" aria-hidden="true">
-      <!-- Abstract Architectural Geometric Blueprint SVG -->
+    <div class="hero-right pat-navy-grid" aria-hidden="true">
+      <!-- Pure Lines & Circles Architectural Blueprint SVG -->
       <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="20" width="380" height="300" stroke="#2563eb" stroke-width="1.5" />
-        <polygon points="210,36 376,170 210,304 44,170" stroke="#1d4e89" stroke-width="2" />
-        <polygon points="210,68 334,170 210,272 86,170" stroke="#2563eb" stroke-width="1.8" />
-        <polygon points="210,104 290,170 210,236 130,170" stroke="#93b4dc" stroke-width="1.4" />
-        <rect x="150" y="110" width="120" height="120" stroke="#2563eb" stroke-width="1.5" />
-        <line x1="20" y1="170" x2="400" y2="170" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="6 6" />
-        <line x1="210" y1="20" x2="210" y2="320" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="6 6" />
-        <line x1="20" y1="20" x2="400" y2="320" stroke="#2563eb" stroke-width="0.9" opacity="0.6" />
-        <line x1="400" y1="20" x2="20" y2="320" stroke="#2563eb" stroke-width="0.9" opacity="0.6" />
-        <circle cx="210" cy="170" r="88" stroke="#2563eb" stroke-width="1.5" />
-        <circle cx="210" cy="170" r="46" stroke="#93b4dc" stroke-width="1.2" stroke-dasharray="4 4" />
-        <circle cx="210" cy="170" r="6" fill="#2563eb" />
+        <circle cx="210" cy="170" r="142" stroke="#1d4e89" stroke-width="1.2" />
+        <circle cx="210" cy="170" r="108" stroke="#2563eb" stroke-width="1.4" />
+        <circle cx="210" cy="170" r="74" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="5 5" />
+        <circle cx="210" cy="170" r="38" stroke="#0b1f3a" stroke-width="1.1" opacity="0.85" />
+        <circle cx="210" cy="170" r="4" stroke="#071326" stroke-width="1.3" />
+        <line x1="20" y1="170" x2="400" y2="170" stroke="#2563eb" stroke-width="1" opacity="0.8" />
+        <line x1="210" y1="12" x2="210" y2="328" stroke="#2563eb" stroke-width="1" opacity="0.8" />
+        <line x1="80" y1="40" x2="340" y2="300" stroke="#1d4e89" stroke-width="0.9" />
+        <line x1="340" y1="40" x2="80" y2="300" stroke="#1d4e89" stroke-width="0.9" />
+        <circle cx="102" cy="170" r="10" stroke="#2563eb" stroke-width="1.2" />
+        <circle cx="318" cy="170" r="10" stroke="#2563eb" stroke-width="1.2" />
+        <circle cx="210" cy="62" r="10" stroke="#2b6cb0" stroke-width="1.2" />
+        <circle cx="210" cy="278" r="10" stroke="#2b6cb0" stroke-width="1.2" />
       </svg>
+      <a href="#timeline" class="scroll-cue" aria-label="Scroll down to explore">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </a>
       <div class="hero-caption">Thane, Maharashtra &bull; Architecture &amp; Media</div>
     </div>
   </section>
 
-  <!-- Centered Floating Search & Filter Bar (C40 Reference) -->
-  <div class="filter-wrapper" role="search" aria-label="Search and filter experience">
-    <div class="filter-bar">
-      <input
-        id="searchInput"
-        class="search-input"
-        type="text"
-        placeholder="Search roles, projects, tools..."
-        aria-label="Search experience"
-      />
-      <span class="filter-label">Filter</span>
-      <select id="categorySelect" class="filter-select" aria-label="Filter by discipline">
-        <option value="all">All Disciplines</option>
-        <option value="architecture">Architecture</option>
-        <option value="media">Media &amp; Visualization</option>
-        <option value="leadership">Impact &amp; Academia</option>
-      </select>
-      <button id="clearBtn" class="btn-clear" type="button">Clear</button>
-    </div>
-  </div>
-
   <main>
+    <!-- Experience Summary Timeline -->
+    <section id="timeline" class="timeline-summary pat-circles-fine" aria-label="Experience summary timeline">
+      <div class="timeline-summary-head">
+        <div class="timeline-summary-title">Experience Summary Timeline</div>
+        <div class="timeline-total-badge">10 Years, 3 Months &bull; 123 Months Total</div>
+      </div>
+      <div class="domain-breakdown" aria-label="Experience breakdown by category">
+        <div class="domain-stat arch-highlight">
+          <span class="domain-stat-label">Architecture &#9733;</span>
+          <span class="domain-stat-val">2 yrs, 3 mos</span>
+          <span class="domain-stat-sub">27 mos &middot; 3 full-time roles</span>
+        </div>
+        <div class="domain-stat">
+          <span class="domain-stat-label">Freelance (Arch &amp; Media)</span>
+          <span class="domain-stat-val">4 yrs, 9 mos</span>
+          <span class="domain-stat-sub">57 mos &middot; 2 roles</span>
+        </div>
+        <div class="domain-stat">
+          <span class="domain-stat-label">Media &amp; Viz</span>
+          <span class="domain-stat-val">1 yr, 9 mos</span>
+          <span class="domain-stat-sub">21 mos &middot; 1 full-time role</span>
+        </div>
+        <div class="domain-stat">
+          <span class="domain-stat-label">Impact</span>
+          <span class="domain-stat-val">1 yr, 2 mos</span>
+          <span class="domain-stat-sub">14 mos &middot; 1 fellowship</span>
+        </div>
+        <div class="domain-stat">
+          <span class="domain-stat-label">Academia</span>
+          <span class="domain-stat-val">4 mos</span>
+          <span class="domain-stat-sub">0 yrs, 4 mos &middot; 1 role</span>
+        </div>
+      </div>
+      <ul class="timeline-list">
+        <li class="timeline-item arch-highlight-row">
+          <span class="timeline-item-role"><strong>Project Architect</strong> &middot; Studio Padmini Pandey</span>
+          <span class="timeline-item-meta">Jan 2026 – Present <span class="duration-pill">12 mos</span></span>
+        </li>
+        <li class="timeline-item arch-highlight-row">
+          <span class="timeline-item-role"><strong>Architect</strong> &middot; AKA Consultancy</span>
+          <span class="timeline-item-meta">Jan 2025 – Aug 2025 <span class="duration-pill">8 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Video Editor</strong> &middot; Aisect Limited</span>
+          <span class="timeline-item-meta">May 2023 – Jan 2025 <span class="duration-pill">21 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Architect &amp; Visualizer</strong> &middot; Independent Practice</span>
+          <span class="timeline-item-meta">May 2019 – Jun 2022 <span class="duration-pill">38 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>India Fellow</strong> &middot; Agragamee</span>
+          <span class="timeline-item-meta">Mar 2018 – Apr 2019 <span class="duration-pill">14 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Freelancer</strong> &middot; Graphic Design &amp; Architecture</span>
+          <span class="timeline-item-meta">Jul 2016 – Jan 2018 <span class="duration-pill">19 mos</span></span>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item-role"><strong>Assistant Professor</strong> &middot; Architecture Faculty</span>
+          <span class="timeline-item-meta">Jan 2016 – Apr 2016 <span class="duration-pill">4 mos</span></span>
+        </li>
+        <li class="timeline-item arch-highlight-row">
+          <span class="timeline-item-role"><strong>Junior Architect</strong> &middot; I-Field India</span>
+          <span class="timeline-item-meta">Jun 2015 – Dec 2015 <span class="duration-pill">7 mos</span></span>
+        </li>
+      </ul>
+    </section>
+
     <!-- Experience Section -->
     <section id="experience" class="section-block">
       <h2 class="section-heading">
         Experience
-        <span id="roleCount">Showing 8 roles</span>
+        <span>10 Years, 3 Months &bull; 8 Roles</span>
       </h2>
 
       <div class="exp-grid">
-        <article class="exp-card pat-navy featured" data-category="architecture">
+        <article class="exp-card pat-navy-grid featured arch-highlight reveal-on-scroll">
           <div class="exp-meta">
-            <span>Jan 2026 – Present &bull; Mumbai</span>
-            <span class="exp-cat">Architecture</span>
+            <span>Jan 2026 – Present &bull; Mumbai <span class="duration-pill">12 months</span></span>
+            <span class="exp-cat arch-cat">Architecture</span>
           </div>
           <div class="exp-title">Project Architect</div>
           <div class="exp-org">Studio Padmini Pandey</div>
@@ -768,10 +1015,10 @@
           </div>
         </article>
 
-        <article class="exp-card pat-dots" data-category="architecture">
+        <article class="exp-card pat-circles-fine arch-highlight reveal-on-scroll">
           <div class="exp-meta">
-            <span>Jan 2025 – Aug 2025 &bull; Bhopal</span>
-            <span class="exp-cat">Architecture</span>
+            <span>Jan 2025 – Aug 2025 &bull; Bhopal <span class="duration-pill">8 months</span></span>
+            <span class="exp-cat arch-cat">Architecture</span>
           </div>
           <div class="exp-title">Architect</div>
           <div class="exp-org">AKA Consultancy</div>
@@ -783,9 +1030,9 @@
           </div>
         </article>
 
-        <article class="exp-card pat-navy" data-category="media">
+        <article class="exp-card pat-navy-grid reveal-on-scroll">
           <div class="exp-meta">
-            <span>May 2023 – Jan 2025 &bull; Bhopal</span>
+            <span>May 2023 – Jan 2025 &bull; Bhopal <span class="duration-pill">21 months</span></span>
             <span class="exp-cat">Media &amp; Viz</span>
           </div>
           <div class="exp-title">Video Editor</div>
@@ -798,10 +1045,10 @@
           </div>
         </article>
 
-        <article class="exp-card pat-dots featured" data-category="architecture media">
+        <article class="exp-card pat-circles-fine featured reveal-on-scroll">
           <div class="exp-meta">
-            <span>May 2019 – June 2022 &bull; Bhopal</span>
-            <span class="exp-cat">Architecture &bull; Media &amp; Viz</span>
+            <span>May 2019 – June 2022 &bull; Bhopal <span class="duration-pill">38 months</span></span>
+            <span class="exp-cat arch-cat">Architecture &bull; Media &amp; Viz</span>
           </div>
           <div class="exp-title">Architect &amp; Visualizer</div>
           <div class="exp-org">Independent Practice</div>
@@ -816,9 +1063,9 @@
           </div>
         </article>
 
-        <article class="exp-card pat-navy" data-category="leadership">
+        <article class="exp-card pat-navy-grid reveal-on-scroll">
           <div class="exp-meta">
-            <span>Mar 2018 – Apr 2019 &bull; Rayagada, Odisha</span>
+            <span>Mar 2018 – Apr 2019 &bull; Rayagada, Odisha <span class="duration-pill">14 months</span></span>
             <span class="exp-cat">Impact</span>
           </div>
           <div class="exp-title">India Fellow</div>
@@ -828,10 +1075,10 @@
           </div>
         </article>
 
-        <article class="exp-card pat-dots" data-category="architecture media">
+        <article class="exp-card pat-circles-fine reveal-on-scroll">
           <div class="exp-meta">
-            <span>July 2016 – Jan 2018 &bull; Bhopal</span>
-            <span class="exp-cat">Architecture &bull; Media</span>
+            <span>July 2016 – Jan 2018 &bull; Bhopal <span class="duration-pill">19 months</span></span>
+            <span class="exp-cat arch-cat">Architecture &bull; Media</span>
           </div>
           <div class="exp-title">Freelancer</div>
           <div class="exp-org">Graphic Design &amp; Architecture Projects</div>
@@ -840,9 +1087,9 @@
           </div>
         </article>
 
-        <article class="exp-card pat-dots" data-category="leadership">
+        <article class="exp-card pat-circles-fine reveal-on-scroll">
           <div class="exp-meta">
-            <span>Jan 2016 – Apr 2016 &bull; Gwalior</span>
+            <span>Jan 2016 – Apr 2016 &bull; Gwalior <span class="duration-pill">4 months</span></span>
             <span class="exp-cat">Academia</span>
           </div>
           <div class="exp-title">Assistant Professor</div>
@@ -852,10 +1099,10 @@
           </div>
         </article>
 
-        <article class="exp-card pat-navy" data-category="architecture">
+        <article class="exp-card pat-navy-grid arch-highlight reveal-on-scroll">
           <div class="exp-meta">
-            <span>June 2015 – Dec 2015 &bull; Bhopal</span>
-            <span class="exp-cat">Architecture</span>
+            <span>June 2015 – Dec 2015 &bull; Bhopal <span class="duration-pill">7 months</span></span>
+            <span class="exp-cat arch-cat">Architecture</span>
           </div>
           <div class="exp-title">Junior Architect</div>
           <div class="exp-org">I-Field India</div>
@@ -870,20 +1117,20 @@
     <section id="skills" class="section-block">
       <h2 class="section-heading">Skills &amp; Tools</h2>
       <div class="skills-grid">
-        <div class="skill-col pat-navy">
-          <h3>Architecture, BIM &amp; 3D</h3>
+        <div class="skill-col pat-navy-grid arch-highlight reveal-on-scroll">
+          <h3>Architecture, BIM &amp; 3D &#9733;</h3>
           <div class="tag-list">
-            <span class="tag">Revit</span>
-            <span class="tag">AutoCAD</span>
-            <span class="tag">BOQ</span>
-            <span class="tag">SketchUp</span>
-            <span class="tag">Archicad</span>
-            <span class="tag">Twinmotion</span>
+            <span class="tag arch-tag">Revit</span>
+            <span class="tag arch-tag">AutoCAD</span>
+            <span class="tag arch-tag">BOQ</span>
+            <span class="tag arch-tag">SketchUp</span>
+            <span class="tag arch-tag">Archicad</span>
+            <span class="tag arch-tag">Twinmotion</span>
             <span class="tag">Maya</span>
             <span class="tag">Blender</span>
           </div>
         </div>
-        <div class="skill-col pat-dots">
+        <div class="skill-col pat-circles-fine">
           <h3>Visual, Video &amp; AI</h3>
           <div class="tag-list">
             <span class="tag">After Effects</span>
@@ -896,7 +1143,7 @@
             <span class="tag">Gemini &amp; ChatGPT</span>
           </div>
         </div>
-        <div class="skill-col pat-navy">
+        <div class="skill-col pat-navy-grid">
           <h3>Strategy &amp; Core</h3>
           <div class="tag-list">
             <span class="tag">Power BI</span>
@@ -916,10 +1163,10 @@
     <section id="credentials" class="section-block">
       <h2 class="section-heading">Education, Awards &amp; Volunteering</h2>
       <div class="cred-grid">
-        <div class="cred-box pat-dots">
+        <div class="cred-box pat-circles-fine">
           <h3>Education &amp; Certification</h3>
           <ul>
-            <li>
+            <li class="cred-arch-item">
               <strong>Bachelor in Architecture (B.Arch)</strong><br />
               Madhav Institute of Technology &amp; Science, Gwalior<br />
               October 2010 – March 2015 &bull; 7.61 CGPA (First Div. Hon.)
@@ -933,10 +1180,10 @@
             </li>
           </ul>
         </div>
-        <div class="cred-box pat-navy">
+        <div class="cred-box pat-navy-grid">
           <h3>Awards &amp; Volunteering</h3>
           <ul>
-            <li>
+            <li class="cred-arch-item">
               <strong>Architecture: End User Sustainability</strong><br />
               A3 Foundation, Pierre Jeanneret Award
             </li>
@@ -955,48 +1202,66 @@
         </div>
       </div>
     </section>
+
+    <!-- End of Page Contact CTA (2nd and final Contact Now button) -->
+    <section class="footer-cta-band reveal-on-scroll" aria-label="Get in touch">
+      <h3>Let&rsquo;s Build Something Thoughtful</h3>
+      <p>Available for architectural projects, hospitality &amp; institutional consulting, 3D visualization, and creative strategy.</p>
+      <a class="btn-cta-hero" href="mailto:shaileshgupta00586@gmail.com">Contact Now &rarr;</a>
+    </section>
   </main>
 
   <footer>
     &copy; 2026 Shailesh Gupta &bull; Thane, Maharashtra &bull; <a href="mailto:shaileshgupta00586@gmail.com">shaileshgupta00586@gmail.com</a>
   </footer>
 
+  <!-- Floating Scroll-Linked Architectural Drafting Badge -->
+  <a href="#top" class="scroll-badge" aria-label="Back to top" title="Scroll progress — click to return to top">
+    <svg viewBox="0 0 48 48" fill="none">
+      <g class="scroll-badge-ring" id="scrollBadgeRing">
+        <circle cx="24" cy="24" r="20" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <line x1="24" y1="2" x2="24" y2="7" stroke="#071326" stroke-width="1.5"/>
+        <line x1="24" y1="41" x2="24" y2="46" stroke="#071326" stroke-width="1.5"/>
+        <line x1="2" y1="24" x2="7" y2="24" stroke="#071326" stroke-width="1.5"/>
+        <line x1="41" y1="24" x2="46" y2="24" stroke="#071326" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <span class="scroll-badge-pct" id="scrollBadgePct">0%</span>
+  </a>
+
   <script>
-    const searchInput = document.getElementById('searchInput');
-    const categorySelect = document.getElementById('categorySelect');
-    const clearBtn = document.getElementById('clearBtn');
-    const cards = document.querySelectorAll('.exp-card');
-    const roleCount = document.getElementById('roleCount');
+    (function () {
+      const bar = document.getElementById("scrollProgressBar");
+      const ring = document.getElementById("scrollBadgeRing");
+      const pct = document.getElementById("scrollBadgePct");
 
-    function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      const cat = categorySelect.value;
-      let visible = 0;
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (bar) bar.style.width = progress.toFixed(1) + "%";
+        if (ring) ring.style.transform = "rotate(" + (progress * 3.6).toFixed(1) + "deg)";
+        if (pct) pct.textContent = Math.round(progress) + "%";
+      }
 
-      cards.forEach((card) => {
-        const categories = card.dataset.category.split(' ');
-        const text = card.innerText.toLowerCase();
-        const matchesCat = cat === 'all' || categories.includes(cat);
-        const matchesText = !q || text.includes(q);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
 
-        if (matchesCat && matchesText) {
-          card.style.display = 'flex';
-          visible++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      roleCount.textContent = `Showing ${visible} ${visible === 1 ? 'role' : 'roles'}`;
-    }
-
-    searchInput.addEventListener('input', applyFilters);
-    categorySelect.addEventListener('change', applyFilters);
-    clearBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      categorySelect.value = 'all';
-      applyFilters();
-    });
+      const reveals = document.querySelectorAll(".reveal-on-scroll");
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => obs.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
   </script>
 </body>
 </html>
