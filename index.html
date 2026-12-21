@@ -6,7 +6,7 @@
   <title>Shailesh Gupta — Project Architect, Visualizer &amp; Creative Strategist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Strictly Navy Blue & Medium Blue Palette */
@@ -15,18 +15,11 @@
       --navy-mid: #102a4e;
       --blue-med-dark: #1d4e89;
       --blue-med: #2563eb;
-      --blue-med-soft: #2b6cb0;
-      --blue-line: rgba(37, 99, 235, 0.34);
-      --blue-line-strong: rgba(59, 130, 246, 0.55);
-      --blue-tint: rgba(37, 99, 235, 0.16);
-      --blue-tint-strong: rgba(37, 99, 235, 0.28);
-
-      /* Neutral light inks strictly for legibility on dark navy/blue patterns */
-      --ink: #f1f5f9;
+      --blue-border: #1d4e89;
+      --ink: #f8fafc;
       --ink-soft: #cbd5e1;
       --ink-muted: #93b4dc;
-      --radius: 16px;
-      --max-w: 1140px;
+      --border-w: 2px;
     }
 
     * {
@@ -42,40 +35,25 @@
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
-      /* Full-page architectural geometric pattern (no flat solid fill) */
+      /* Full-page architectural geometric pattern (no solid fills) */
       background-color: var(--navy-deep);
       background-image:
         repeating-linear-gradient(
-          30deg,
-          rgba(37, 99, 235, 0.11) 0px,
-          rgba(37, 99, 235, 0.11) 1px,
+          0deg,
+          rgba(37, 99, 235, 0.10) 0px,
+          rgba(37, 99, 235, 0.10) 1px,
           transparent 1px,
-          transparent 36px
+          transparent 40px
         ),
         repeating-linear-gradient(
-          150deg,
-          rgba(37, 99, 235, 0.11) 0px,
-          rgba(37, 99, 235, 0.11) 1px,
+          90deg,
+          rgba(37, 99, 235, 0.10) 0px,
+          rgba(37, 99, 235, 0.10) 1px,
           transparent 1px,
-          transparent 36px
+          transparent 40px
         ),
-        linear-gradient(
-          to right,
-          rgba(29, 78, 137, 0.18) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          to bottom,
-          rgba(29, 78, 137, 0.18) 1px,
-          transparent 1px
-        ),
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.32), transparent 44%),
-        radial-gradient(circle at 82% 28%, rgba(29, 78, 137, 0.36), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.28), transparent 46%),
         repeating-linear-gradient(
           -45deg,
           var(--navy-deep) 0px,
@@ -83,7 +61,6 @@
           var(--navy) 24px,
           var(--navy) 48px
         );
-      background-size: 72px 72px, 72px 72px, 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
     }
 
     a {
@@ -91,880 +68,714 @@
       text-decoration: none;
     }
 
-    /* Reusable Geometric Surface Patterns (no solid fills anywhere) */
-    .pattern-surface {
+    /* Reusable Geometric Surface Patterns */
+    .pat-med {
       background-image:
         repeating-linear-gradient(
           45deg,
-          rgba(37, 99, 235, 0.10) 0px,
-          rgba(37, 99, 235, 0.10) 1px,
+          rgba(11, 31, 58, 0.22) 0px,
+          rgba(11, 31, 58, 0.22) 1px,
           transparent 1px,
-          transparent 14px
+          transparent 12px
         ),
         repeating-linear-gradient(
           -45deg,
-          rgba(16, 42, 78, 0.72) 0px,
-          rgba(16, 42, 78, 0.72) 10px,
-          rgba(11, 31, 58, 0.82) 10px,
-          rgba(11, 31, 58, 0.82) 20px
+          rgba(37, 99, 235, 0.94) 0px,
+          rgba(37, 99, 235, 0.94) 14px,
+          rgba(29, 78, 137, 0.96) 14px,
+          rgba(29, 78, 137, 0.96) 28px
         );
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
-    .pattern-surface-alt {
-      background-image:
-        radial-gradient(rgba(37, 99, 235, 0.24) 1px, transparent 1px),
-        repeating-linear-gradient(
-          135deg,
-          rgba(29, 78, 137, 0.28) 0px,
-          rgba(29, 78, 137, 0.28) 12px,
-          rgba(11, 31, 58, 0.78) 12px,
-          rgba(11, 31, 58, 0.78) 24px
-        );
-      background-size: 16px 16px, 100% 100%;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .pattern-cta {
+    .pat-navy {
       background-image:
         repeating-linear-gradient(
-          -45deg,
-          rgba(37, 99, 235, 0.92) 0px,
-          rgba(37, 99, 235, 0.92) 10px,
-          rgba(29, 78, 137, 0.95) 10px,
-          rgba(29, 78, 137, 0.95) 20px
-        );
-      border: 1px solid rgba(147, 180, 220, 0.5);
-      box-shadow: 0 8px 24px rgba(7, 19, 38, 0.55);
-    }
-
-    /* Floating Patterned Navbar */
-    header {
-      position: sticky;
-      top: 14px;
-      z-index: 100;
-      max-width: var(--max-w);
-      margin: 14px auto 0;
-      padding: 0 1.25rem;
-    }
-
-    .nav-inner {
-      background-image:
+          30deg,
+          rgba(37, 99, 235, 0.13) 0px,
+          rgba(37, 99, 235, 0.13) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
         repeating-linear-gradient(
-          90deg,
-          rgba(37, 99, 235, 0.14) 0px,
-          rgba(37, 99, 235, 0.14) 1px,
+          150deg,
+          rgba(37, 99, 235, 0.13) 0px,
+          rgba(37, 99, 235, 0.13) 1px,
           transparent 1px,
           transparent 24px
         ),
         repeating-linear-gradient(
           -45deg,
-          rgba(11, 31, 58, 0.86) 0px,
-          rgba(11, 31, 58, 0.86) 14px,
-          rgba(16, 42, 78, 0.86) 14px,
-          rgba(16, 42, 78, 0.86) 28px
+          rgba(11, 31, 58, 0.96) 0px,
+          rgba(11, 31, 58, 0.96) 16px,
+          rgba(16, 42, 78, 0.96) 16px,
+          rgba(16, 42, 78, 0.96) 32px
         );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--blue-line-strong);
-      border-radius: 999px;
-      padding: 0.7rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 12px 32px rgba(7, 19, 38, 0.6);
     }
 
-    .brand {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .brand-mark {
-      width: 14px;
-      height: 14px;
-      display: inline-block;
-      background-image: repeating-linear-gradient(
-        45deg,
-        var(--blue-med) 0px,
-        var(--blue-med) 3px,
-        var(--navy) 3px,
-        var(--navy) 6px
-      );
-      border: 1px solid var(--blue-line-strong);
-      transform: rotate(45deg);
-      border-radius: 2px;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-
-    nav a:hover {
-      color: #ffffff;
-    }
-
-    .btn-print {
-      color: #fff;
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-print:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
-    }
-
-    /* Main Container */
-    main {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4.5rem;
-    }
-
-    /* Hero + Bento Grid */
-    .hero-bento {
-      display: grid;
-      grid-template-columns: 1.45fr 0.75fr;
-      gap: 1.25rem;
-      padding: 2rem 0 1.25rem;
-      align-items: stretch;
-    }
-
-    .hero-main {
-      border: 1px solid var(--blue-line-strong);
-      border-radius: var(--radius);
-      padding: 2.7rem 2.4rem;
-      position: relative;
-      overflow: hidden;
+    .pat-dots {
       background-image:
+        radial-gradient(rgba(37, 99, 235, 0.32) 1.2px, transparent 1.2px),
         repeating-linear-gradient(
-          0deg,
-          rgba(37, 99, 235, 0.09) 0px,
-          rgba(37, 99, 235, 0.09) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(37, 99, 235, 0.09) 0px,
-          rgba(37, 99, 235, 0.09) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(16, 42, 78, 0.85) 0px,
-          rgba(16, 42, 78, 0.85) 18px,
-          rgba(11, 31, 58, 0.9) 18px,
-          rgba(11, 31, 58, 0.9) 36px
+          135deg,
+          rgba(11, 31, 58, 0.94) 0px,
+          rgba(11, 31, 58, 0.94) 12px,
+          rgba(29, 78, 137, 0.28) 12px,
+          rgba(29, 78, 137, 0.28) 24px
         );
+      background-size: 16px 16px, 100% 100%;
     }
 
-    .geo-motif {
-      position: absolute;
-      top: -28px;
-      right: -28px;
-      width: 240px;
-      height: 240px;
-      pointer-events: none;
-      opacity: 0.55;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #dbeafe;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(37, 99, 235, 0.25) 0px,
-        rgba(37, 99, 235, 0.25) 6px,
-        rgba(16, 42, 78, 0.45) 6px,
-        rgba(16, 42, 78, 0.45) 12px
-      );
-      border: 1px solid var(--blue-line-strong);
-      padding: 0.34rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 5vw, 3.7rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.9rem;
-      color: #ffffff;
-    }
-
-    .hero-tagline {
-      font-size: 1.06rem;
-      color: var(--ink-soft);
-      max-width: 56ch;
-      margin-bottom: 1.95rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.8rem 1.55rem;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #ffffff;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5);
-    }
-
-    .hero-side {
-      border: 1px solid var(--blue-line-strong);
-      border-radius: var(--radius);
-      padding: 2rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .hero-side h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-      font-size: 0.93rem;
-    }
-
-    .contact-list strong {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 0.15rem;
-    }
-
-    .contact-list a:hover {
-      color: #ffffff;
-      text-decoration: underline;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.82rem;
-      color: #dbeafe;
-      background-image: repeating-linear-gradient(
-        135deg,
-        rgba(37, 99, 235, 0.22) 0px,
-        rgba(37, 99, 235, 0.22) 8px,
-        rgba(11, 31, 58, 0.55) 8px,
-        rgba(11, 31, 58, 0.55) 16px
-      );
-      border: 1px solid var(--blue-line-strong);
-      padding: 0.55rem 0.85rem;
-      border-radius: 10px;
-    }
-
-    .status-diamond {
-      width: 9px;
-      height: 9px;
-      background-image: linear-gradient(135deg, var(--blue-med), var(--navy-mid));
-      border: 1px solid #dbeafe;
-      transform: rotate(45deg);
-    }
-
-    /* Visitor Summary Banner */
-    .summary-card {
-      border: 1px solid var(--blue-line-strong);
-      border-radius: var(--radius);
-      padding: 1.9rem 2.1rem;
-      margin-bottom: 1.25rem;
+    /* ===========================
+       1. STRUCTURED EDITORIAL TOP BAR (C40 Reference)
+       =========================== */
+    .topbar {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 2rem;
-      align-items: center;
-      background-image:
-        repeating-linear-gradient(
-          60deg,
-          rgba(37, 99, 235, 0.12) 0px,
-          rgba(37, 99, 235, 0.12) 1px,
-          transparent 1px,
-          transparent 22px
-        ),
-        repeating-linear-gradient(
-          -60deg,
-          rgba(29, 78, 137, 0.36) 0px,
-          rgba(29, 78, 137, 0.36) 14px,
-          rgba(11, 31, 58, 0.88) 14px,
-          rgba(11, 31, 58, 0.88) 28px
-        );
-    }
-
-    .summary-card h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.28rem;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .summary-card p {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-    }
-
-    .summary-points {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
-
-    .sp-item {
-      border: 1px solid var(--blue-line-strong);
-      border-radius: 10px;
-      padding: 0.8rem 0.95rem;
-      background-image: repeating-linear-gradient(
-        45deg,
-        rgba(11, 31, 58, 0.72) 0px,
-        rgba(11, 31, 58, 0.72) 6px,
-        rgba(29, 78, 137, 0.35) 6px,
-        rgba(29, 78, 137, 0.35) 12px
-      );
-    }
-
-    .sp-item strong {
-      display: block;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
-      color: #ffffff;
-    }
-
-    .sp-item span {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
-    /* Sections */
-    section {
-      padding: 3rem 0 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .section-title::before {
-      content: "";
-      width: 11px;
-      height: 11px;
-      background-image: repeating-linear-gradient(
-        45deg,
-        var(--blue-med) 0px,
-        var(--blue-med) 2px,
-        var(--navy) 2px,
-        var(--navy) 4px
-      );
-      border: 1px solid #93b4dc;
-      transform: rotate(45deg);
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .section-sub {
-      color: var(--ink-muted);
-      font-size: 0.9rem;
-      margin-top: 0.2rem;
-    }
-
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .filter-btn {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(11, 31, 58, 0.75) 0px,
-        rgba(11, 31, 58, 0.75) 6px,
-        rgba(16, 42, 78, 0.75) 6px,
-        rgba(16, 42, 78, 0.75) 12px
-      );
-      border: 1px solid var(--blue-line);
-      color: var(--ink-muted);
-      padding: 0.42rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        var(--blue-med) 0px,
-        var(--blue-med) 8px,
-        var(--blue-med-dark) 8px,
-        var(--blue-med-dark) 16px
-      );
-      color: #fff;
-      border-color: var(--blue-line-strong);
-    }
-
-    /* Experience Timeline */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-    }
-
-    .role-card {
-      border: 1px solid var(--blue-line);
-      border-radius: var(--radius);
-      padding: 1.55rem 1.65rem;
-      position: relative;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .role-card::before {
-      content: "";
-      position: absolute;
+      grid-template-columns: auto 1fr auto;
+      border-bottom: var(--border-w) solid var(--blue-border);
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
+      z-index: 100;
       background-image: repeating-linear-gradient(
         90deg,
-        var(--blue-med) 0px,
-        var(--blue-med) 12px,
-        var(--navy-mid) 12px,
-        var(--navy-mid) 18px
+        rgba(7, 19, 38, 0.97) 0px,
+        rgba(7, 19, 38, 0.97) 18px,
+        rgba(11, 31, 58, 0.97) 18px,
+        rgba(11, 31, 58, 0.97) 36px
       );
-      border-radius: var(--radius) var(--radius) 0 0;
+      backdrop-filter: blur(8px);
     }
 
-    .role-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--blue-line-strong);
-      box-shadow: 0 14px 32px rgba(7, 19, 38, 0.65);
+    .brand-box {
+      padding: 1rem 1.75rem;
+      border-right: var(--border-w) solid var(--blue-border);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(16, 42, 78, 0.85) 0px,
+        rgba(16, 42, 78, 0.85) 8px,
+        rgba(11, 31, 58, 0.95) 8px,
+        rgba(11, 31, 58, 0.95) 16px
+      );
     }
 
-    .role-card.featured {
+    .nav-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.25rem;
+      padding: 0 1.5rem;
+      list-style: none;
+    }
+
+    .nav-center a {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-center a:hover {
+      color: #ffffff;
+      border-bottom-color: var(--blue-med);
+    }
+
+    .nav-action {
+      border-left: var(--border-w) solid var(--blue-border);
+      display: flex;
+      align-items: center;
+      padding: 0 1.75rem;
+      gap: 1rem;
+    }
+
+    .btn-contact-nav {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      padding: 0.55rem 1.15rem;
+      border: 1.5px solid rgba(147, 180, 220, 0.65);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-contact-nav:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ===========================
+       2. 50/50 SPLIT HERO (C40 Reference)
+       =========================== */
+    .split-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--border-w) solid var(--blue-border);
+      min-height: 460px;
+    }
+
+    .hero-left {
+      padding: 4rem 3.5rem;
+      border-right: var(--border-w) solid var(--blue-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #dbeafe;
+      margin-bottom: 1rem;
+    }
+
+    .hero-left h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-left p {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #eff6ff;
+      max-width: 50ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-cta-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(7, 19, 38, 0.92) 0px,
+        rgba(7, 19, 38, 0.92) 8px,
+        rgba(16, 42, 78, 0.95) 8px,
+        rgba(16, 42, 78, 0.95) 16px
+      );
+      transition: transform 0.15s ease;
+    }
+
+    .btn-cta-hero:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-meta-line {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #dbeafe;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+
+    .hero-right svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ===========================
+       3. CENTERED FLOATING FILTER BAR (C40 Reference)
+       =========================== */
+    .filter-wrapper {
+      max-width: 1120px;
+      margin: 2.75rem auto 2rem;
+      padding: 0 1.5rem;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr auto 1fr auto;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 1.15rem 1.35rem;
+      border: var(--border-w) solid var(--blue-med);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(11, 31, 58, 0.96) 0px,
+        rgba(11, 31, 58, 0.96) 12px,
+        rgba(16, 42, 78, 0.96) 12px,
+        rgba(16, 42, 78, 0.96) 24px
+      );
+    }
+
+    .search-input,
+    .filter-select {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #ffffff;
+      border: var(--border-w) solid var(--blue-border);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(7, 19, 38, 0.92) 0px,
+        rgba(7, 19, 38, 0.92) 10px,
+        rgba(11, 31, 58, 0.92) 10px,
+        rgba(11, 31, 58, 0.92) 20px
+      );
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      border-color: var(--blue-med);
+    }
+
+    .filter-select option {
+      background-color: var(--navy-deep);
+      color: #ffffff;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: none;
+      color: #dbeafe;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0.4rem 0.5rem;
+    }
+
+    .btn-clear:hover {
+      color: #ffffff;
+    }
+
+    /* ===========================
+       4. MAIN CONTENT SECTIONS
+       =========================== */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .section-block {
+      margin-top: 3rem;
+    }
+
+    .section-heading {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.35rem;
+      border-bottom: var(--border-w) solid var(--blue-med);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-heading span {
+      font-family: "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Experience Grid */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: var(--border-w) solid var(--blue-border);
+      border-left: var(--border-w) solid var(--blue-border);
+    }
+
+    .exp-card {
+      padding: 1.75rem 1.85rem;
+      border-right: var(--border-w) solid var(--blue-border);
+      border-bottom: var(--border-w) solid var(--blue-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-card.featured {
       grid-column: span 2;
     }
 
-    .role-top {
+    .exp-meta {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .role-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.16rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .role-org {
-      color: var(--ink-muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .role-meta {
+      gap: 0.5rem;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .exp-cat {
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--blue-med);
       color: #dbeafe;
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(37, 99, 235, 0.24) 0px,
-        rgba(37, 99, 235, 0.24) 6px,
-        rgba(16, 42, 78, 0.45) 6px,
-        rgba(16, 42, 78, 0.45) 12px
+        rgba(37, 99, 235, 0.28) 0px,
+        rgba(37, 99, 235, 0.28) 6px,
+        rgba(11, 31, 58, 0.5) 6px,
+        rgba(11, 31, 58, 0.5) 12px
       );
-      border: 1px solid var(--blue-line-strong);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
     }
 
-    .role-details {
-      color: var(--ink-soft);
+    .exp-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .exp-org {
       font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
 
-    .role-details ul {
-      margin-top: 0.45rem;
+    .exp-desc {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .exp-desc ul {
+      margin-top: 0.4rem;
       padding-left: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }
 
-    /* Skills Bento Grid */
+    /* Skills 3-Column Grid */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      border-top: var(--border-w) solid var(--blue-border);
+      border-left: var(--border-w) solid var(--blue-border);
     }
 
-    .skill-box {
-      border: 1px solid var(--blue-line);
-      border-radius: var(--radius);
-      padding: 1.55rem;
-      transition: border-color 0.2s ease;
+    .skill-col {
+      padding: 1.65rem 1.75rem;
+      border-right: var(--border-w) solid var(--blue-border);
+      border-bottom: var(--border-w) solid var(--blue-border);
     }
 
-    .skill-box:hover {
-      border-color: var(--blue-line-strong);
-    }
-
-    .skill-box h3 {
+    .skill-col h3 {
       font-family: "Space Grotesk", sans-serif;
       font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.95rem;
-      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      margin-bottom: 1rem;
     }
 
-    .tag-cloud {
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
     }
 
     .tag {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(11, 31, 58, 0.72) 0px,
-        rgba(11, 31, 58, 0.72) 5px,
-        rgba(16, 42, 78, 0.72) 5px,
-        rgba(16, 42, 78, 0.72) 10px
-      );
-      color: var(--ink-soft);
-      font-size: 0.81rem;
-      font-weight: 500;
-      padding: 0.32rem 0.68rem;
-      border-radius: 8px;
-      border: 1px solid var(--blue-line);
-    }
-
-    .tag.accent {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(37, 99, 235, 0.32) 0px,
-        rgba(37, 99, 235, 0.32) 5px,
-        rgba(29, 78, 137, 0.32) 5px,
-        rgba(29, 78, 137, 0.32) 10px
-      );
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--blue-med);
       color: #dbeafe;
-      border-color: var(--blue-line-strong);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(37, 99, 235, 0.22) 0px,
+        rgba(37, 99, 235, 0.22) 5px,
+        rgba(11, 31, 58, 0.65) 5px,
+        rgba(11, 31, 58, 0.65) 10px
+      );
     }
 
-    /* Credentials Grid */
+    /* Credentials 2-Column Grid */
     .cred-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
+      border-top: var(--border-w) solid var(--blue-border);
+      border-left: var(--border-w) solid var(--blue-border);
     }
 
-    .cred-card {
-      border: 1px solid var(--blue-line);
-      border-radius: var(--radius);
-      padding: 1.65rem 1.75rem;
+    .cred-box {
+      padding: 1.75rem 1.85rem;
+      border-right: var(--border-w) solid var(--blue-border);
+      border-bottom: var(--border-w) solid var(--blue-border);
     }
 
-    .cred-card h3 {
+    .cred-box h3 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 1.18rem;
-      color: #fff;
-      margin-bottom: 0.95rem;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      color: #ffffff;
     }
 
-    .cred-list {
+    .cred-box ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
       font-size: 0.92rem;
-      color: var(--ink-muted);
+      color: var(--ink-soft);
     }
 
-    .cred-list strong {
-      color: #f8fafc;
+    .cred-box strong {
+      color: #ffffff;
     }
 
+    /* Footer */
     footer {
-      border-top: 1px solid var(--blue-line-strong);
-      margin-top: 4rem;
-      padding: 2rem 1.25rem;
+      border-top: var(--border-w) solid var(--blue-border);
+      padding: 2rem 1.5rem;
       text-align: center;
+      font-size: 0.85rem;
       color: var(--ink-muted);
-      font-size: 0.86rem;
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(7, 19, 38, 0.78) 0px,
-        rgba(7, 19, 38, 0.78) 12px,
-        rgba(16, 42, 78, 0.55) 12px,
-        rgba(16, 42, 78, 0.55) 24px
+        rgba(7, 19, 38, 0.95) 0px,
+        rgba(7, 19, 38, 0.95) 14px,
+        rgba(16, 42, 78, 0.92) 14px,
+        rgba(16, 42, 78, 0.92) 28px
       );
     }
 
+    footer a {
+      color: #dbeafe;
+      text-decoration: underline;
+    }
+
     /* Responsive */
-    @media (max-width: 920px) {
-      .hero-bento,
-      .summary-card,
-      .timeline,
+    @media (max-width: 960px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+      .nav-center {
+        display: none;
+      }
+      .split-hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-left {
+        border-right: none;
+        border-bottom: var(--border-w) solid var(--blue-border);
+        padding: 2.75rem 1.75rem;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .exp-grid,
       .skills-grid,
       .cred-grid {
         grid-template-columns: 1fr;
       }
-
-      .role-card.featured {
+      .exp-card.featured {
         grid-column: span 1;
-      }
-
-      nav ul {
-        display: none;
       }
     }
 
-    /* Clean Print Styles */
     @media print {
+      .topbar,
+      .filter-wrapper,
+      .hero-right {
+        display: none !important;
+      }
       body {
         background: #ffffff !important;
         color: #0b1f3a !important;
       }
-
-      header,
-      .filters,
-      .hero-actions,
-      .geo-motif {
-        display: none !important;
+      .split-hero {
+        grid-template-columns: 1fr;
       }
-
-      .hero-main,
-      .hero-side,
-      .summary-card,
-      .role-card,
-      .skill-box,
-      .cred-card,
-      .sp-item,
-      .tag,
-      .role-meta,
+      .hero-left,
+      .exp-card,
+      .skill-col,
+      .cred-box,
       footer {
         background: #ffffff !important;
         color: #0b1f3a !important;
-        border: 1px solid #1d4e89 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
+        border-color: #1d4e89 !important;
       }
-
-      h1, .role-title, .skill-box h3, .cred-card h3, .summary-card h2, .sp-item strong, .cred-list strong {
+      h1, .exp-title, .skill-col h3, .cred-box h3, .section-heading, .cred-box strong {
         color: #0b1f3a !important;
       }
-
-      .role-details, .hero-tagline, .summary-card p, .cred-list, .tag, .role-org, .sp-item span {
+      .hero-left p, .exp-desc, .cred-box ul, .exp-meta, .exp-org, .tag {
         color: #1d4e89 !important;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-inner">
-      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>Shailesh Gupta</a>
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#summary">Overview</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#credentials">Education</a></li>
-        </ul>
-      </nav>
-      <button class="btn-print pattern-cta" onclick="window.print()">Print / PDF</button>
+  <!-- Top Bar (C40 Editorial Grid Structure) -->
+  <header class="topbar">
+    <a href="#top" class="brand-box">
+      Shailesh<br />Gupta
+    </a>
+    <ul class="nav-center" aria-label="Primary navigation">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#credentials">Education</a></li>
+      <li><a href="#credentials">Awards</a></li>
+    </ul>
+    <div class="nav-action">
+      <a class="btn-contact-nav pat-med" href="mailto:shaileshgupta00586@gmail.com">Contact Now</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Bento -->
-    <div class="hero-bento">
-      <section class="hero-main" aria-label="Introduction">
-        <svg class="geo-motif" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <polygon points="120,8 232,120 120,232 8,120" stroke="#2563eb" stroke-width="1.3" />
-          <polygon points="120,34 206,120 120,206 34,120" stroke="#1d4e89" stroke-width="1.3" />
-          <polygon points="120,60 180,120 120,180 60,120" stroke="#2563eb" stroke-width="1.2" />
-          <polygon points="120,86 154,120 120,154 86,120" stroke="#1d4e89" stroke-width="1.1" />
-          <line x1="120" y1="0" x2="120" y2="240" stroke="#2563eb" stroke-width="0.7" />
-          <line x1="0" y1="120" x2="240" y2="120" stroke="#2563eb" stroke-width="0.7" />
-          <line x1="35" y1="35" x2="205" y2="205" stroke="#1d4e89" stroke-width="0.7" />
-          <line x1="205" y1="35" x2="35" y2="205" stroke="#1d4e89" stroke-width="0.7" />
-        </svg>
-
-        <span class="eyebrow">Project Architect &bull; 3D Visualizer &bull; Storyteller</span>
-        <h1>Shailesh Gupta</h1>
-        <p class="hero-tagline">
-          Blending architectural precision with 3D visualization, structural/MEP coordination, and strategic visual communication across luxury hospitality and public infrastructure.
-        </p>
-        <div class="hero-actions">
-          <a class="btn-primary pattern-cta" href="mailto:shaileshgupta00586@gmail.com">Contact Now &rarr;</a>
-        </div>
-      </section>
-
-      <aside class="hero-side pattern-surface-alt" aria-label="Contact information">
-        <div>
-          <h2>Connect</h2>
-          <ul class="contact-list">
-            <li>
-              <strong>Location</strong>
-              Thane, Maharashtra
-            </li>
-            <li>
-              <strong>Phone</strong>
-              <a href="tel:+918989681581">+91 8989681581</a>
-            </li>
-            <li>
-              <strong>Email</strong>
-              <a href="mailto:shaileshgupta00586@gmail.com">shaileshgupta00586@gmail.com</a>
-            </li>
-          </ul>
-        </div>
-        <div class="status-pill">
-          <span class="status-diamond" aria-hidden="true"></span>
-          Project Architect &bull; Mumbai MMR
-        </div>
-      </aside>
-    </div>
-
-    <!-- Visitor Summary Banner -->
-    <div id="summary" class="summary-card" aria-label="Quick summary for visitors">
-      <div>
-        <h2>Quick Overview</h2>
-        <p>
-          Welcome! Over the past decade, I have worked at the intersection of architecture, institutional infrastructure, 3D visualization, and multimedia storytelling. From GFC drawings and site execution for Taj Group properties and IIM Nagpur Phase II to visual campaigns for Adobe and Nivea—and grassroots education across 19 schools in Odisha—I bring both technical rigor and creative clarity to every project.
-        </p>
-      </div>
-      <div class="summary-points">
-        <div class="sp-item">
-          <strong>10+ Yrs</strong>
-          <span>Architecture &amp; Design</span>
-        </div>
-        <div class="sp-item">
-          <strong>Revit A+</strong>
-          <span>Certified BIM Workflow</span>
-        </div>
-        <div class="sp-item">
-          <strong>19 Schools</strong>
-          <span>India Fellow Coordination</span>
-        </div>
-        <div class="sp-item">
-          <strong>7.61 CGPA</strong>
-          <span>B.Arch (First Div. Hon.)</span>
-        </div>
+  <!-- 50/50 Split Hero -->
+  <section id="top" class="split-hero" aria-label="Introduction">
+    <div class="hero-left pat-med">
+      <div class="hero-eyebrow">Project Architect &bull; Visualizer &bull; Thane, Maharashtra</div>
+      <h1>Shailesh Gupta</h1>
+      <p>
+        Multidisciplinary architect working across luxury hospitality, institutional infrastructure, GFC drawings, structural/MEP coordination, 3D visualization, and multimedia storytelling. Over a decade spanning Taj Group properties, IIM Nagpur Phase II, visual campaigns for Adobe &amp; Nivea, and grassroots education across 19 schools.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-cta-hero" href="mailto:shaileshgupta00586@gmail.com">Contact Now &rarr;</a>
+        <span class="hero-meta-line">+91 8989681581 &bull; shaileshgupta00586@gmail.com</span>
       </div>
     </div>
 
+    <div class="hero-right pat-navy" aria-hidden="true">
+      <!-- Abstract Architectural Geometric Blueprint SVG -->
+      <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="380" height="300" stroke="#2563eb" stroke-width="1.5" />
+        <polygon points="210,36 376,170 210,304 44,170" stroke="#1d4e89" stroke-width="2" />
+        <polygon points="210,68 334,170 210,272 86,170" stroke="#2563eb" stroke-width="1.8" />
+        <polygon points="210,104 290,170 210,236 130,170" stroke="#93b4dc" stroke-width="1.4" />
+        <rect x="150" y="110" width="120" height="120" stroke="#2563eb" stroke-width="1.5" />
+        <line x1="20" y1="170" x2="400" y2="170" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="6 6" />
+        <line x1="210" y1="20" x2="210" y2="320" stroke="#1d4e89" stroke-width="1.2" stroke-dasharray="6 6" />
+        <line x1="20" y1="20" x2="400" y2="320" stroke="#2563eb" stroke-width="0.9" opacity="0.6" />
+        <line x1="400" y1="20" x2="20" y2="320" stroke="#2563eb" stroke-width="0.9" opacity="0.6" />
+        <circle cx="210" cy="170" r="88" stroke="#2563eb" stroke-width="1.5" />
+        <circle cx="210" cy="170" r="46" stroke="#93b4dc" stroke-width="1.2" stroke-dasharray="4 4" />
+        <circle cx="210" cy="170" r="6" fill="#2563eb" />
+      </svg>
+      <div class="hero-caption">Thane, Maharashtra &bull; Architecture &amp; Media</div>
+    </div>
+  </section>
+
+  <!-- Centered Floating Search & Filter Bar (C40 Reference) -->
+  <div class="filter-wrapper" role="search" aria-label="Search and filter experience">
+    <div class="filter-bar">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="Search roles, projects, tools..."
+        aria-label="Search experience"
+      />
+      <span class="filter-label">Filter</span>
+      <select id="categorySelect" class="filter-select" aria-label="Filter by discipline">
+        <option value="all">All Disciplines</option>
+        <option value="architecture">Architecture</option>
+        <option value="media">Media &amp; Visualization</option>
+        <option value="leadership">Impact &amp; Academia</option>
+      </select>
+      <button id="clearBtn" class="btn-clear" type="button">Clear</button>
+    </div>
+  </div>
+
+  <main>
     <!-- Experience Section -->
-    <section id="experience">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Experience</h2>
-          <p class="section-sub">Explore roles across architecture, visual media, and social impact.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter experience">
-          <button class="filter-btn active" data-filter="all">All (8)</button>
-          <button class="filter-btn" data-filter="architecture">Architecture</button>
-          <button class="filter-btn" data-filter="media">Media &amp; Viz</button>
-          <button class="filter-btn" data-filter="leadership">Impact &amp; Academia</button>
-        </div>
-      </div>
+    <section id="experience" class="section-block">
+      <h2 class="section-heading">
+        Experience
+        <span id="roleCount">Showing 8 roles</span>
+      </h2>
 
-      <div class="timeline">
-        <article class="role-card pattern-surface featured" data-category="architecture">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Project Architect</div>
-              <div class="role-org">Studio Padmini Pandey</div>
-            </div>
-            <div class="role-meta">Jan 2026 – Present &bull; Mumbai</div>
+      <div class="exp-grid">
+        <article class="exp-card pat-navy featured" data-category="architecture">
+          <div class="exp-meta">
+            <span>Jan 2026 – Present &bull; Mumbai</span>
+            <span class="exp-cat">Architecture</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Project Architect</div>
+          <div class="exp-org">Studio Padmini Pandey</div>
+          <div class="exp-desc">
             Leading architectural delivery for Taj Group Hotels &amp; Bungalows: GFC drawings, structure &amp; MEP coordination, concept development, 3D visualization, and site execution.
           </div>
         </article>
 
-        <article class="role-card pattern-surface-alt" data-category="architecture">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Architect</div>
-              <div class="role-org">AKA Consultancy</div>
-            </div>
-            <div class="role-meta">Jan 2025 – Aug 2025 &bull; Bhopal</div>
+        <article class="exp-card pat-dots" data-category="architecture">
+          <div class="exp-meta">
+            <span>Jan 2025 – Aug 2025 &bull; Bhopal</span>
+            <span class="exp-cat">Architecture</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Architect</div>
+          <div class="exp-org">AKA Consultancy</div>
+          <div class="exp-desc">
             Government liaisoning, institutional, and public infrastructure projects involving review of GFC drawings, proposal development, documentation, and coordination with MEP &amp; Structure teams.
             <ul>
               <li><strong>Projects:</strong> IIM Nagpur Phase II, Judges Guest House (Ujjain), Maharishi Sandipani Sanskrit University (Ujjain), and 67 Residential Quarters (Ujjain).</li>
@@ -972,31 +783,29 @@
           </div>
         </article>
 
-        <article class="role-card pattern-surface" data-category="media">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Video Editor</div>
-              <div class="role-org">Aisect Limited (Group of Institutes &amp; MSME)</div>
-            </div>
-            <div class="role-meta">May 2023 – Jan 2025 &bull; Bhopal</div>
+        <article class="exp-card pat-navy" data-category="media">
+          <div class="exp-meta">
+            <span>May 2023 – Jan 2025 &bull; Bhopal</span>
+            <span class="exp-cat">Media &amp; Viz</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Video Editor</div>
+          <div class="exp-org">Aisect Limited (Group of Institutes &amp; MSME)</div>
+          <div class="exp-desc">
             Marketing Team (inbound &amp; outbound): branding, social media posts, reels, motion graphics, banners, reports, brochures, and corporate films.
             <ul>
-              <li>Completed <strong>Diploma in Animation &amp; VFX</strong> at Aisect Academy of Animation (July 2022 – June 2023).</li>
+              <li>Also completed <strong>Diploma in Animation &amp; VFX</strong> at Aisect Academy of Animation (July 2022 – June 2023).</li>
             </ul>
           </div>
         </article>
 
-        <article class="role-card pattern-surface-alt featured" data-category="architecture media">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Architect &amp; Visualizer</div>
-              <div class="role-org">Independent Practice</div>
-            </div>
-            <div class="role-meta">May 2019 – June 2022 &bull; Bhopal</div>
+        <article class="exp-card pat-dots featured" data-category="architecture media">
+          <div class="exp-meta">
+            <span>May 2019 – June 2022 &bull; Bhopal</span>
+            <span class="exp-cat">Architecture &bull; Media &amp; Viz</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Architect &amp; Visualizer</div>
+          <div class="exp-org">Independent Practice</div>
+          <div class="exp-desc">
             <ul>
               <li><strong>Architecture:</strong> Residential and cafe redesigning projects (under 1,000 sq ft).</li>
               <li><strong>Graphic Visualization Clients:</strong> Nivea, Adobe, Room to Read, Indus Action, Desta Labs, and more.</li>
@@ -1007,54 +816,50 @@
           </div>
         </article>
 
-        <article class="role-card pattern-surface" data-category="leadership">
-          <div class="role-top">
-            <div>
-              <div class="role-title">India Fellow</div>
-              <div class="role-org">Agragamee (Grassroots Organization)</div>
-            </div>
-            <div class="role-meta">Mar 2018 – Apr 2019 &bull; Rayagada, Odisha</div>
+        <article class="exp-card pat-navy" data-category="leadership">
+          <div class="exp-meta">
+            <span>Mar 2018 – Apr 2019 &bull; Rayagada, Odisha</span>
+            <span class="exp-cat">Impact</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">India Fellow</div>
+          <div class="exp-org">Agragamee (Grassroots Organization)</div>
+          <div class="exp-desc">
             Coordinated between the organization, para teachers, and funding agency for the Primary Education program across 18 government schools and one tribal girls primary school. Managed fundraising, reporting, and progress documentation.
           </div>
         </article>
 
-        <article class="role-card pattern-surface-alt" data-category="architecture media">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Freelancer</div>
-              <div class="role-org">Graphic Design &amp; Architecture Projects</div>
-            </div>
-            <div class="role-meta">July 2016 – Jan 2018 &bull; Bhopal</div>
+        <article class="exp-card pat-dots" data-category="architecture media">
+          <div class="exp-meta">
+            <span>July 2016 – Jan 2018 &bull; Bhopal</span>
+            <span class="exp-cat">Architecture &bull; Media</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Freelancer</div>
+          <div class="exp-org">Graphic Design &amp; Architecture Projects</div>
+          <div class="exp-desc">
             Delivered independent architectural design and graphic communication assignments for diverse clients.
           </div>
         </article>
 
-        <article class="role-card pattern-surface-alt" data-category="leadership">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Assistant Professor</div>
-              <div class="role-org">Architecture Faculty</div>
-            </div>
-            <div class="role-meta">Jan 2016 – Apr 2016 &bull; Gwalior</div>
+        <article class="exp-card pat-dots" data-category="leadership">
+          <div class="exp-meta">
+            <span>Jan 2016 – Apr 2016 &bull; Gwalior</span>
+            <span class="exp-cat">Academia</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Assistant Professor</div>
+          <div class="exp-org">Architecture Faculty</div>
+          <div class="exp-desc">
             Taught Architectural Design, Dissertation, History of Architecture, and Theory of Design.
           </div>
         </article>
 
-        <article class="role-card pattern-surface" data-category="architecture">
-          <div class="role-top">
-            <div>
-              <div class="role-title">Junior Architect</div>
-              <div class="role-org">I-Field India</div>
-            </div>
-            <div class="role-meta">June 2015 – Dec 2015 &bull; Bhopal</div>
+        <article class="exp-card pat-navy" data-category="architecture">
+          <div class="exp-meta">
+            <span>June 2015 – Dec 2015 &bull; Bhopal</span>
+            <span class="exp-cat">Architecture</span>
           </div>
-          <div class="role-details">
+          <div class="exp-title">Junior Architect</div>
+          <div class="exp-org">I-Field India</div>
+          <div class="exp-desc">
             Hotel redevelopment projects: presentation drawings, working drawings, 3D modelling, concept development, and documentation.
           </div>
         </article>
@@ -1062,20 +867,14 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Skills &amp; Tools</h2>
-          <p class="section-sub">Technical stack across BIM, 3D visualization, media production, and strategy.</p>
-        </div>
-      </div>
-
+    <section id="skills" class="section-block">
+      <h2 class="section-heading">Skills &amp; Tools</h2>
       <div class="skills-grid">
-        <div class="skill-box pattern-surface">
+        <div class="skill-col pat-navy">
           <h3>Architecture, BIM &amp; 3D</h3>
-          <div class="tag-cloud">
-            <span class="tag accent">Revit</span>
-            <span class="tag accent">AutoCAD</span>
+          <div class="tag-list">
+            <span class="tag">Revit</span>
+            <span class="tag">AutoCAD</span>
             <span class="tag">BOQ</span>
             <span class="tag">SketchUp</span>
             <span class="tag">Archicad</span>
@@ -1084,10 +883,9 @@
             <span class="tag">Blender</span>
           </div>
         </div>
-
-        <div class="skill-box pattern-surface-alt">
-          <h3>Visual, Video &amp; AI Tools</h3>
-          <div class="tag-cloud">
+        <div class="skill-col pat-dots">
+          <h3>Visual, Video &amp; AI</h3>
+          <div class="tag-list">
             <span class="tag">After Effects</span>
             <span class="tag">Premiere Pro</span>
             <span class="tag">Photoshop</span>
@@ -1095,17 +893,16 @@
             <span class="tag">InDesign</span>
             <span class="tag">Procreate</span>
             <span class="tag">Canva</span>
-            <span class="tag accent">Gemini &amp; ChatGPT</span>
+            <span class="tag">Gemini &amp; ChatGPT</span>
           </div>
         </div>
-
-        <div class="skill-box pattern-surface">
-          <h3>Analytics &amp; Core Strengths</h3>
-          <div class="tag-cloud">
+        <div class="skill-col pat-navy">
+          <h3>Strategy &amp; Core</h3>
+          <div class="tag-list">
             <span class="tag">Power BI</span>
             <span class="tag">Excel</span>
             <span class="tag">Word</span>
-            <span class="tag accent">3D Modelling</span>
+            <span class="tag">3D Modelling</span>
             <span class="tag">Management</span>
             <span class="tag">Marketing</span>
             <span class="tag">Presentation</span>
@@ -1115,18 +912,13 @@
       </div>
     </section>
 
-    <!-- Education, Awards & Volunteer -->
-    <section id="credentials">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Education, Awards &amp; Volunteering</h2>
-        </div>
-      </div>
-
+    <!-- Education & Awards -->
+    <section id="credentials" class="section-block">
+      <h2 class="section-heading">Education, Awards &amp; Volunteering</h2>
       <div class="cred-grid">
-        <div class="cred-card pattern-surface-alt">
+        <div class="cred-box pat-dots">
           <h3>Education &amp; Certification</h3>
-          <ul class="cred-list">
+          <ul>
             <li>
               <strong>Bachelor in Architecture (B.Arch)</strong><br />
               Madhav Institute of Technology &amp; Science, Gwalior<br />
@@ -1141,10 +933,9 @@
             </li>
           </ul>
         </div>
-
-        <div class="cred-card pattern-surface">
+        <div class="cred-box pat-navy">
           <h3>Awards &amp; Volunteering</h3>
-          <ul class="cred-list">
+          <ul>
             <li>
               <strong>Architecture: End User Sustainability</strong><br />
               A3 Foundation, Pierre Jeanneret Award
@@ -1167,28 +958,44 @@
   </main>
 
   <footer>
-    &copy; 2026 Shailesh Gupta &bull; Thane, Maharashtra
+    &copy; 2026 Shailesh Gupta &bull; Thane, Maharashtra &bull; <a href="mailto:shaileshgupta00586@gmail.com">shaileshgupta00586@gmail.com</a>
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.role-card');
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const clearBtn = document.getElementById('clearBtn');
+    const cards = document.querySelectorAll('.exp-card');
+    const roleCount = document.getElementById('roleCount');
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      let visible = 0;
 
-        cards.forEach((card) => {
-          const categories = card.dataset.category.split(' ');
-          if (filter === 'all' || categories.includes(filter)) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+      cards.forEach((card) => {
+        const categories = card.dataset.category.split(' ');
+        const text = card.innerText.toLowerCase();
+        const matchesCat = cat === 'all' || categories.includes(cat);
+        const matchesText = !q || text.includes(q);
+
+        if (matchesCat && matchesText) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
       });
+
+      roleCount.textContent = `Showing ${visible} ${visible === 1 ? 'role' : 'roles'}`;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    categorySelect.addEventListener('change', applyFilters);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categorySelect.value = 'all';
+      applyFilters();
     });
   </script>
 </body>
